@@ -14,6 +14,7 @@ import HrmsPricing from './sections/HrmsPricing/HrmsPricing.jsx';
 import HrmsImplementation from './sections/HrmsImplementation/HrmsImplementation.jsx';
 import HrmsSecurity from './sections/HrmsSecurity/HrmsSecurity.jsx';
 import HrmsComparison from './sections/HrmsComparison/HrmsComparison.jsx';
+import ProductMedia from '../../components/shared/ProductMedia/ProductMedia.jsx';
 import HrmsOutcomes from './sections/HrmsOutcomes/HrmsOutcomes.jsx';
 import HrmsFaq from './sections/HrmsFaq/HrmsFaq.jsx';
 import HrmsFinalCta from './sections/HrmsFinalCta/HrmsFinalCta.jsx';
@@ -164,6 +165,8 @@ export default function HrmsPage() {
       {/* ========== UPWON VS ALTERNATIVES — workforce-shape comparison table ========== */}
       <HrmsComparison section={alternatives} />
 
+      {/* ========== VIDEOS AND IMAGES — written in the admin, each can be hidden there ========== */}
+      <ProductMedia slug="hrms" />
       {/* ========== CUSTOMER OUTCOMES — named case studies ========== */}
       <HrmsOutcomes section={outcomes} />
 

@@ -11,6 +11,7 @@ import FmsGrowthPath from './sections/FmsGrowthPath/FmsGrowthPath.jsx';
 import FmsImplementation from './sections/FmsImplementation/FmsImplementation.jsx';
 import FmsSecurity from './sections/FmsSecurity/FmsSecurity.jsx';
 import FmsVsAlternatives from './sections/FmsVsAlternatives/FmsVsAlternatives.jsx';
+import ProductMedia from '../../components/shared/ProductMedia/ProductMedia.jsx';
 import FmsCustomerOutcomes from './sections/FmsCustomerOutcomes/FmsCustomerOutcomes.jsx';
 import IndustryFaq from '../../components/shared/IndustryFaq/IndustryFaq.jsx';
 import FmsFinalCta from './sections/FmsFinalCta/FmsFinalCta.jsx';
@@ -236,6 +237,8 @@ export default function FmsPage() {
       {/* ========== UPWON VS THE ALTERNATIVES — honest comparison ========== */}
       <FmsVsAlternatives section={alternatives} />
 
+      {/* ========== VIDEOS AND IMAGES — written in the admin, each can be hidden there ========== */}
+      <ProductMedia slug="fms" />
       {/* ========== CUSTOMER OUTCOMES — named case-study carousel ========== */}
       <FmsCustomerOutcomes section={outcomes} />
 

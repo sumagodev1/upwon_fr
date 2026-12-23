@@ -10,6 +10,7 @@ import EverythingInOnePlace from './sections/EverythingInOnePlace/EverythingInOn
 import ErpBenefitsJourney from './sections/ErpBenefitsJourney/ErpBenefitsJourney.jsx';
 import ErpImplementationTimeline from './sections/ErpImplementationTimeline/ErpImplementationTimeline.jsx';
 import AlternativesComparison from './sections/AlternativesComparison/AlternativesComparison.jsx';
+import ProductMedia from '../../components/shared/ProductMedia/ProductMedia.jsx';
 import CustomerOutcomes from './sections/CustomerOutcomes/CustomerOutcomes.jsx';
 import TrustEstablishers from './sections/TrustEstablishers/TrustEstablishers.jsx';
 import Seo, { productJsonLd, breadcrumbJsonLd, faqJsonLd } from '../../components/shared/Seo/Seo.jsx';
@@ -100,6 +101,8 @@ export default function ErpPage() {
       {/* ========== UPWON VS THE ALTERNATIVES — plain-language comparison ========== */}
       <AlternativesComparison />
 
+      {/* ========== VIDEOS AND IMAGES — written in the admin, each can be hidden there ========== */}
+      <ProductMedia slug="erp" />
       {/* ========== CUSTOMER OUTCOMES — operational proof + testimonials ========== */}
       <CustomerOutcomes />
 

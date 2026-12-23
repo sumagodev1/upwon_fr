@@ -11,6 +11,7 @@ import PosGrowthPath from './sections/PosGrowthPath/PosGrowthPath.jsx';
 import PosImplementation from './sections/PosImplementation/PosImplementation.jsx';
 import PosSecurity from './sections/PosSecurity/PosSecurity.jsx';
 import PosVsAlternatives from './sections/PosVsAlternatives/PosVsAlternatives.jsx';
+import ProductMedia from '../../components/shared/ProductMedia/ProductMedia.jsx';
 import PosCustomerOutcomes from './sections/PosCustomerOutcomes/PosCustomerOutcomes.jsx';
 import IndustryFaq from '../../components/shared/IndustryFaq/IndustryFaq.jsx';
 import PosFinalCta from './sections/PosFinalCta/PosFinalCta.jsx';
@@ -211,6 +212,8 @@ export default function PosPage() {
       {/* ========== UPWON VS THE ALTERNATIVES — honest comparison ========== */}
       <PosVsAlternatives section={alternatives} />
 
+      {/* ========== VIDEOS AND IMAGES — written in the admin, each can be hidden there ========== */}
+      <ProductMedia slug="pos" />
       {/* ========== CUSTOMER OUTCOMES — U2 Cake case study + Kaka Halwai proof ========== */}
       <PosCustomerOutcomes section={outcomes} />
 

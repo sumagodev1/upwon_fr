@@ -11,6 +11,7 @@ import WmsCategoryDepth from './sections/WmsCategoryDepth/WmsCategoryDepth.jsx';
 import WmsFaqSection from './sections/WmsFaqSection/WmsFaqSection.jsx';
 import WmsSectionReady from './sections/WmsSectionReady/WmsSectionReady.jsx';
 import WmsCta from './sections/WmsCta/WmsCta.jsx';
+import ProductMedia from '../../components/shared/ProductMedia/ProductMedia.jsx';
 import WmsClientRecognition from './sections/WmsClientRecognition/WmsClientRecognition.jsx';
 import Seo, { productJsonLd, breadcrumbJsonLd } from '../../components/shared/Seo/Seo.jsx';
 import { getPlatformTheme, findProductBySlug } from '../../data/modules.js';
@@ -131,6 +132,8 @@ export default function WmsPage() {
 
       <WmsCategoryDepth />
 
+      {/* ========== VIDEOS AND IMAGES — written in the admin, each can be hidden there ========== */}
+      <ProductMedia slug="wms" />
       <WmsClientRecognition section={outcomes} />
 
       <WmsFaqSection section={faq} />

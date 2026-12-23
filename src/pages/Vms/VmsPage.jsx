@@ -9,6 +9,7 @@ import VmsConnectedDesign from './sections/VmsConnectedDesign/VmsConnectedDesign
 // import VmsOneSuite from './sections/VmsOneSuite/VmsOneSuite.jsx';
 import VmsImplementationAndPartnership from './sections/VmsImplementationAndPartnership/VmsImplementationAndPartnership.jsx';
 import VmsSecureAccountableSection from './sections/VmsSecureAccountableSection/VmsSecureAccountableSection.jsx';
+import ProductMedia from '../../components/shared/ProductMedia/ProductMedia.jsx';
 import VmsCustomerOutcomeSection from './sections/VmsCustomerOutcomeSection/VmsCustomerOutcomeSection.jsx';
 import VmsCtaSection from './sections/VmsCtaSection/VmsCtaSection.jsx';
 import VmsFaqSection from './sections/VmsFaqSection/VmsFaqSection.jsx';
@@ -95,6 +96,8 @@ export default function VmsPage() {
 
       <VmsSecureAccountableSection />
 
+      {/* ========== VIDEOS AND IMAGES — written in the admin, each can be hidden there ========== */}
+      <ProductMedia slug="vendor-portal" />
       <VmsCustomerOutcomeSection section={outcomes} />
 
       <VmsFaqSection section={faq} />
