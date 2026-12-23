@@ -345,8 +345,8 @@ export const PLATFORM_MODULES = [
     complianceEcosystem: true,
     // "Customer Outcomes" — named case-study testimonial carousel.
     outcomeStory: true,
-    // "UpWon vs the Alternatives" — honest plain-language distinction.
-    upwonVsAlternatives: true,
+    // "One Connected System" — our capabilities as cards beside the order journey.
+    connectedCapabilities: true,
     // SFA-DMS due-diligence FAQ accordion.
     sfaFaqs: true,
     // Final CTA — low-pressure invitation over navy band + dashboard.

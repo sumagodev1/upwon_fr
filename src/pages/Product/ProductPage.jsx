@@ -26,7 +26,7 @@ import StructuralGapSection from '../../components/shared/StructuralGapSection/S
 import GrowsWithYou from '../../components/shared/GrowsWithYou/GrowsWithYou.jsx';
 import ImplementationPartnership from '../../components/shared/ImplementationPartnership/ImplementationPartnership.jsx';
 import ComplianceEcosystem from '../../components/shared/ComplianceEcosystem/ComplianceEcosystem.jsx';
-import UpwonVsAlternatives from '../../components/shared/UpwonVsAlternatives/UpwonVsAlternatives.jsx';
+import ConnectedCapabilities from '../../components/shared/ConnectedCapabilities/ConnectedCapabilities.jsx';
 import CustomerOutcomesStory from '../../components/shared/CustomerOutcomesStory/CustomerOutcomesStory.jsx';
 import SfaFinalCta from '../../components/shared/SfaFinalCta/SfaFinalCta.jsx';
 import InteractiveToolsSection from '../../components/shared/InteractiveToolsSection/InteractiveToolsSection.jsx';
@@ -256,8 +256,8 @@ export default function ProductPage({
       {/* ========== TRUST ESTABLISHERS — compliance + connected ecosystem ========== */}
       {product.complianceEcosystem && <ComplianceEcosystem section={establishersOverride} />}
 
-      {/* ========== UPWON VS THE ALTERNATIVES — honest plain-language distinction ========== */}
-      {product.upwonVsAlternatives && <UpwonVsAlternatives section={alternativesOverride} />}
+      {/* ========== CONNECTED CAPABILITIES — what the platform does, on one data model ========== */}
+      {product.connectedCapabilities && <ConnectedCapabilities section={alternativesOverride} />}
 
       {/* ========== CUSTOMER OUTCOMES — named case-study carousel ========== */}
       {product.outcomeStory && <CustomerOutcomesStory section={outcomesOverride} />}

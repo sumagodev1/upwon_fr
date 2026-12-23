@@ -339,84 +339,42 @@ export async function fetchSfaEstablishersSection() {
 }
 
 /*
- * The comparison grid needs its copy, at least one column and at least one
- * capability row. A heading over an empty table is worse than the table the
- * site already ships.
+ * The capability cards need their copy and at least one row. A heading over
+ * nothing is worse than the cards the site already ships.
  */
 function isRenderableAlternatives(section) {
   return (
     section &&
     Array.isArray(section.headingLines) &&
     section.headingLines.length > 0 &&
-    Array.isArray(section.columns) &&
-    section.columns.length > 0 &&
     Array.isArray(section.rows) &&
     section.rows.length > 0
   );
 }
 
-/** A cell map, keeping only the entries the grid can draw. */
-function readRatings(raw) {
-  if (!raw || typeof raw !== 'object') return {};
-  const out = {};
-  for (const [columnId, rating] of Object.entries(raw)) {
-    if (typeof rating === 'number' && Number.isFinite(rating)) out[columnId] = rating;
-  }
-  return out;
-}
-
 /**
- * The published comparison grid, or null to mean "keep what you have".
+ * The published capability cards, or null to mean "keep what you have".
+ *
+ * Only the names are read. Column names and scores, which an older API still
+ * sends, are dropped here so no other company can reach the page.
  *
  * @returns {Promise<{eyebrow: string | null, headingLines: Array, subtext: string,
- *   leaderLabel: string,
- *   columns: Array<{id: string, name: string, highlight: boolean}>,
- *   rows: Array<{parameter: string, ratings: Record<string, number>}>,
- *   summary: {parameter: string,
- *     cells: Record<string, {label: string, tone: string}>} | null} | null>}
+ *   capabilities: string[]} | null>}
  */
 export async function fetchSfaAlternativesSection() {
   const section = await readSection('alternatives-section');
   if (!isRenderableAlternatives(section)) return null;
 
-  const columns = section.columns.filter(
-    (column) => column && typeof column.id === 'string' && typeof column.name === 'string',
-  );
-  if (columns.length === 0) return null;
-
-  const rows = section.rows
-    .filter((row) => row && typeof row.parameter === 'string')
-    .map((row) => ({ parameter: row.parameter, ratings: readRatings(row.ratings) }));
-  if (rows.length === 0) return null;
-
-  const summary = section.summary;
+  const capabilities = section.rows
+    .map((row) => (row && typeof row.parameter === 'string' ? row.parameter.trim() : ''))
+    .filter(Boolean);
+  if (capabilities.length === 0) return null;
 
   return {
     eyebrow: typeof section.eyebrow === 'string' ? section.eyebrow : null,
     headingLines: section.headingLines,
     subtext: typeof section.subtext === 'string' ? section.subtext : '',
-    leaderLabel: typeof section.leaderLabel === 'string' ? section.leaderLabel : 'Capability',
-    columns: columns.map((column) => ({
-      id: column.id,
-      name: column.name,
-      highlight: column.highlight === true,
-    })),
-    rows,
-    summary:
-      summary && typeof summary.parameter === 'string'
-        ? {
-            parameter: summary.parameter,
-            cells:
-              summary.cells && typeof summary.cells === 'object'
-                ? Object.fromEntries(
-                    Object.entries(summary.cells).filter(
-                      ([, cell]) =>
-                        cell && typeof cell.label === 'string' && typeof cell.tone === 'string',
-                    ),
-                  )
-                : {},
-          }
-        : null,
+    capabilities,
   };
 }
 
