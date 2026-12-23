@@ -2,7 +2,12 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, m as motion } from 'framer-motion';
 import { X, PhoneCall, MessageCircle, CalendarDays } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { COMPANY } from '../../../data/company.js';
+import {
+  telHref,
+  useContactNumbers,
+  whatsappHref,
+  WHATSAPP_MESSAGE,
+} from '../../../lib/contactNumbers.js';
 
 // Mobile sticky bottom CTA bar — brief SG09 #29 / §7.2. Mobile + tablet only
 // (lg:hidden); desktop keeps the persistent nav "Book Free Demo" instead.
@@ -11,10 +16,6 @@ import { COMPANY } from '../../../data/company.js';
 // instead of overlapping.
 const STORAGE_KEY = 'upwon-sticky-dismissed';
 const BAR_H = '60px';
-
-const TOLL_FREE = COMPANY.contact.tollFree || '';
-const TOLL_FREE_TEL = TOLL_FREE.replace(/\D/g, '');
-const WA = (COMPANY.contact.whatsapp || '').replace(/[^0-9]/g, '');
 
 function setStickyVar(v) {
   if (typeof document !== 'undefined') {
@@ -25,6 +26,7 @@ function setStickyVar(v) {
 export default function ScrollStickyBar() {
   const [show, setShow] = useState(false);
   const [dismissed, setDismissed] = useState(false);
+  const { whatsapp, call } = useContactNumbers();
 
   useEffect(() => {
     try {
@@ -72,19 +74,19 @@ export default function ScrollStickyBar() {
           aria-label="Quick actions"
         >
           <div className="flex items-stretch gap-2 px-3 py-2.5">
-            {TOLL_FREE_TEL && (
+            {call && (
               <a
-                href={`tel:${TOLL_FREE_TEL}`}
+                href={telHref(call)}
                 className="flex flex-1 flex-col items-center justify-center gap-0.5 rounded-lg border border-white/15 bg-white/[0.05] py-2 text-white"
-                aria-label={`Call ${TOLL_FREE}`}
+                aria-label={`Call ${call}`}
               >
                 <PhoneCall className="h-4 w-4 text-orange-300" />
                 <span className="text-[14px] font-semibold">Call</span>
               </a>
             )}
-            {WA && (
+            {whatsapp && (
               <a
-                href={`https://wa.me/${WA}?text=Hi%20UpWon%2C%20I%27d%20like%20to%20know%20more`}
+                href={whatsappHref(whatsapp, WHATSAPP_MESSAGE)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex flex-1 flex-col items-center justify-center gap-0.5 rounded-lg border border-white/15 bg-white/[0.05] py-2 text-white"

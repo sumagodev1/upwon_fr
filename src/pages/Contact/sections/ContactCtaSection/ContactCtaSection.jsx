@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { m as motion } from 'framer-motion';
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import Container from '../../../../components/shared/Container/Container.jsx';
-import { COMPANY } from '../../../../data/company.js';
+import { useContactNumbers, whatsappHref } from '../../../../lib/contactNumbers.js';
 
 const EASE = [0.22, 1, 0.3, 1];
 
@@ -24,6 +24,7 @@ const SUBTEXT =
   out to white the way the dark CTA artwork elsewhere on the site does.
 */
 function CtaButtons({ compact = false }) {
+  const { whatsapp } = useContactNumbers();
   const height = compact ? 'min-h-[48px]' : 'min-h-[52px]';
   const width = compact ? 'w-full' : 'w-full sm:w-auto';
 
@@ -41,15 +42,17 @@ function CtaButtons({ compact = false }) {
         />
       </Link>
 
-      <a
-        href={`https://wa.me/${COMPANY.contact.whatsapp.replace(/\D/g, '')}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`group inline-flex ${height} ${width} items-center justify-center gap-2 rounded-[9px] border border-navy-950/20 bg-white/70 px-6 text-[14px] font-semibold text-navy-950 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-navy-950/35 hover:bg-white/90 active:scale-[0.99]`}
-      >
-        <MessageCircle size={17} strokeWidth={2} />
-        Message Us on WhatsApp
-      </a>
+      {whatsapp && (
+        <a
+          href={whatsappHref(whatsapp)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`group inline-flex ${height} ${width} items-center justify-center gap-2 rounded-[9px] border border-navy-950/20 bg-white/70 px-6 text-[14px] font-semibold text-navy-950 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-navy-950/35 hover:bg-white/90 active:scale-[0.99]`}
+        >
+          <MessageCircle size={17} strokeWidth={2} />
+          Message Us on WhatsApp
+        </a>
+      )}
     </>
   );
 }

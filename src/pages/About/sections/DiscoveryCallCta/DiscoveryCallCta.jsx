@@ -12,7 +12,7 @@ import {
   Loader2,
 } from 'lucide-react';
 import Container from '../../../../components/shared/Container/Container.jsx';
-import { COMPANY } from '../../../../data/company.js';
+import { useContactNumbers, whatsappHref } from '../../../../lib/contactNumbers.js';
 import { trackEvent } from '../../../../lib/analytics.js';
 import {
   canSubmitDiscoveryCall,
@@ -184,18 +184,9 @@ export default function DiscoveryCallCta() {
     ? DISCOVERY_CALL_NOT_CONNECTED
     : (submitError ?? (attempted && hasErrors ? 'Fix the highlighted fields above to continue.' : null));
 
-  /*
-    COMPANY.contact.whatsapp, not COMPANY.whatsapp — there is no such top-level
-    key, so this read used to resolve to '' and the button pointed at
-    https://wa.me/?text=…, which WhatsApp answers with "this link is invalid".
-    Three of the failure messages this form now shows send the visitor to exactly
-    this button ("Please WhatsApp us instead"), so a recipient-less link loses the
-    booking a second time.
-  */
-  const waNumber = (COMPANY?.contact?.whatsapp || '').replace(/[^0-9]/g, '');
-  const waLink = `https://wa.me/${waNumber}?text=${encodeURIComponent(
-    "Hi UpWon — I'd like to book a 20-min discovery call.",
-  )}`;
+  // Three of the failure messages this form shows send the visitor to this
+  // button, so it follows the number set in the admin rather than a copy of it.
+  const { whatsapp } = useContactNumbers();
 
   return (
     <section
@@ -247,15 +238,20 @@ export default function DiscoveryCallCta() {
               </ul>
 
               <div className="mt-7 flex flex-wrap items-center gap-3">
-                <a
-                  href={waLink}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-md bg-[#25D366] px-4 py-2.5 text-[14px] font-semibold text-white shadow-sm transition-colors hover:bg-[#1ebe57]"
-                >
-                  <MessageCircle className="h-3.5 w-3.5" />
-                  Quick chat on WhatsApp
-                </a>
+                {whatsapp && (
+                  <a
+                    href={whatsappHref(
+                      whatsapp,
+                      "Hi UpWon — I'd like to book a 20-min discovery call.",
+                    )}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-md bg-[#25D366] px-4 py-2.5 text-[14px] font-semibold text-white shadow-sm transition-colors hover:bg-[#1ebe57]"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" />
+                    Quick chat on WhatsApp
+                  </a>
+                )}
                 <Link
                   to="/demo"
                   className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-navy-700 hover:text-navy-950"

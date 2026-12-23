@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import Container from '../Container/Container.jsx';
 import { COMPANY } from '../../../data/company.js';
+import { telHref, useContactNumbers, whatsappHref } from '../../../lib/contactNumbers.js';
 
 // Brief §2.13 — Final Conversion CTA / Demo Booking.
 // Full-width navy in-page section with:
@@ -22,6 +23,7 @@ import { COMPANY } from '../../../data/company.js';
 // Submitting writes to /demo with the slug + form data carried via query
 // string so the existing DemoPage flow can pre-populate.
 export default function ProductDemoCta({ slug, productCode, theme, subIndustries }) {
+  const { whatsapp, call } = useContactNumbers();
   const [form, setForm] = useState({
     name: '',
     mobile: '',
@@ -148,22 +150,26 @@ export default function ProductDemoCta({ slug, productCode, theme, subIndustries
             {/* Alternative lanes — WhatsApp / Phone / Email */}
             <div className="mt-7 flex flex-wrap items-center gap-3 text-[14px]">
               <span className="text-white/55">Prefer something else?</span>
+              {whatsapp && (
+                <a
+                  href={whatsappHref(whatsapp)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 font-semibold text-emerald-200 hover:bg-emerald-400/20"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" /> WhatsApp
+                </a>
+              )}
+              {call && (
+                <a
+                  href={telHref(call)}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-3 py-1 font-semibold text-white/85 hover:bg-white/10"
+                >
+                  <Phone className="h-3.5 w-3.5" /> Call us
+                </a>
+              )}
               <a
-                href={`https://wa.me/${(COMPANY?.whatsapp || '').replace(/[^0-9]/g, '')}`}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 font-semibold text-emerald-200 hover:bg-emerald-400/20"
-              >
-                <MessageCircle className="h-3.5 w-3.5" /> WhatsApp
-              </a>
-              <a
-                href={`tel:${COMPANY?.phone || ''}`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-3 py-1 font-semibold text-white/85 hover:bg-white/10"
-              >
-                <Phone className="h-3.5 w-3.5" /> Call us
-              </a>
-              <a
-                href={`mailto:${COMPANY?.email || ''}`}
+                href={`mailto:${COMPANY.contact.email}`}
                 className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-3 py-1 font-semibold text-white/85 hover:bg-white/10"
               >
                 <Mail className="h-3.5 w-3.5" /> Email

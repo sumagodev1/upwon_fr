@@ -5,9 +5,11 @@ import Container from '../../components/shared/Container/Container.jsx';
 import { TRUST_LOGOS } from '../../data/metrics.js';
 import { submitLead } from '../../lib/leads.js';
 import { checkDemoRequest, counterFor, isOver, MAX_FOR } from '../../lib/leadFields.js';
+import { useContactNumbers, whatsappHref } from '../../lib/contactNumbers.js';
 import Seo from '../../components/shared/Seo/Seo.jsx';
 
 export default function DemoPage() {
+  const { whatsapp } = useContactNumbers();
   const [submitted, setSubmitted] = useState(false);
   const [form, setForm] = useState({
     name: '',
@@ -69,17 +71,19 @@ export default function DemoPage() {
                   the time and share a brief pre-call questionnaire. We come prepared on your
                   industry.
                 </p>
-                <div className="mt-5 flex flex-wrap gap-3">
-                  <a
-                    href="https://wa.me/919356898277"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-secondary !text-[14px]"
-                  >
-                    <MessageCircle className="h-3.5 w-3.5" />
-                    Chat with us on WhatsApp
-                  </a>
-                </div>
+                {whatsapp && (
+                  <div className="mt-5 flex flex-wrap gap-3">
+                    <a
+                      href={whatsappHref(whatsapp)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-secondary !text-[14px]"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5" />
+                      Chat with us on WhatsApp
+                    </a>
+                  </div>
+                )}
               </motion.div>
             ) : (
               <form

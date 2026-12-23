@@ -32,12 +32,7 @@ import {
 import Logo from '../Logo/Logo.jsx';
 import { PLATFORM_NAV } from '../../../data/platformNav.js';
 import { INDUSTRIES } from '../../../data/industries.js';
-import { COMPANY } from '../../../data/company.js';
-
-// Sticky-header toll-free. Display the formatted number; strip non-digits
-// for the tel: handler so dialers parse it cleanly.
-const TOLL_FREE_DISPLAY = COMPANY.contact.tollFree;
-const TOLL_FREE_TEL = TOLL_FREE_DISPLAY.replace(/\D/g, '');
+import { telHref, useContactNumbers } from '../../../lib/contactNumbers.js';
 
 // Mega-menu copy for each product module — Tebra-style benefit sentences
 // (matches the Industries dropdown treatment). Keyed by slug so we don't
@@ -235,6 +230,7 @@ function isDarkHeroRoute(pathname) {
 }
 
 export default function Navbar() {
+  const { tollFree } = useContactNumbers();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
@@ -548,26 +544,28 @@ export default function Navbar() {
           <div className="hidden items-center gap-3 lg:flex">
             {/* Toll-free — click-to-call. Now safe at all widths because
                 the centered nav is a flex-1 sibling, not an absolute overlay. */}
-            <a
-              href={`tel:${TOLL_FREE_TEL}`}
-              className={`group hidden items-center gap-2 rounded-md border px-3 py-2 text-[14px] font-semibold transition-colors xl:inline-flex ${inDarkMode
-                  ? 'border-white/20 bg-white/[0.06] text-white hover:bg-white/[0.10]'
-                  : 'border-cream-300 bg-white text-navy-900 hover:border-orange-300 hover:bg-orange-50'
-                }`}
-              aria-label={`Call ${COMPANY.contact.tollFreeLabel || 'Sales'} toll-free ${TOLL_FREE_DISPLAY}`}
-            >
-              <span className="relative flex h-7 w-7 items-center justify-center rounded-full bg-orange-500/15 text-orange-600">
-                <PhoneCall className="h-3.5 w-3.5" />
-                <span className="absolute inset-0 -z-0 rounded-full bg-orange-500/30 opacity-0 transition-opacity duration-300 group-hover:animate-ping group-hover:opacity-100" />
-              </span>
-              <span className="flex flex-col leading-tight">
-                <span className={`text-[9px] font-semibold uppercase tracking-[0.16em] ${inDarkMode ? 'text-white/70' : 'text-orange-600'
-                  }`}>
-                  Toll-Free · {COMPANY.contact.tollFreeLabel || 'Sales'}
+            {tollFree && (
+              <a
+                href={telHref(tollFree.number)}
+                className={`group hidden items-center gap-2 rounded-md border px-3 py-2 text-[14px] font-semibold transition-colors xl:inline-flex ${inDarkMode
+                    ? 'border-white/20 bg-white/[0.06] text-white hover:bg-white/[0.10]'
+                    : 'border-cream-300 bg-white text-navy-900 hover:border-orange-300 hover:bg-orange-50'
+                  }`}
+                aria-label={`Call ${tollFree.label} toll-free ${tollFree.number}`}
+              >
+                <span className="relative flex h-7 w-7 items-center justify-center rounded-full bg-orange-500/15 text-orange-600">
+                  <PhoneCall className="h-3.5 w-3.5" />
+                  <span className="absolute inset-0 -z-0 rounded-full bg-orange-500/30 opacity-0 transition-opacity duration-300 group-hover:animate-ping group-hover:opacity-100" />
                 </span>
-                <span className="num-display text-[14px] font-bold">{TOLL_FREE_DISPLAY}</span>
-              </span>
-            </a>
+                <span className="flex flex-col leading-tight">
+                  <span className={`text-[9px] font-semibold uppercase tracking-[0.16em] ${inDarkMode ? 'text-white/70' : 'text-orange-600'
+                    }`}>
+                    Toll-Free · {tollFree.label}
+                  </span>
+                  <span className="num-display text-[14px] font-bold">{tollFree.number}</span>
+                </span>
+              </a>
+            )}
 
             <Link to="/demo" className="btn-primary !py-2.5 !text-[14px]">
               Book Free Demo
@@ -653,13 +651,15 @@ export default function Navbar() {
               </MobileGroup>
 
               <div className="mt-6 flex flex-col gap-3">
-                <a
-                  href={`tel:${TOLL_FREE_TEL}`}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-orange-300 bg-orange-50 px-5 py-3 text-sm font-semibold text-navy-900 transition-colors hover:bg-orange-100"
-                >
-                  <PhoneCall className="h-4 w-4 text-orange-600" />
-                  Call Toll-Free · <span className="num-display">{TOLL_FREE_DISPLAY}</span>
-                </a>
+                {tollFree && (
+                  <a
+                    href={telHref(tollFree.number)}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-orange-300 bg-orange-50 px-5 py-3 text-sm font-semibold text-navy-900 transition-colors hover:bg-orange-100"
+                  >
+                    <PhoneCall className="h-4 w-4 text-orange-600" />
+                    Call Toll-Free · <span className="num-display">{tollFree.number}</span>
+                  </a>
+                )}
                 <Link to="/demo" className="btn-primary w-full">
                   Book Free Demo
                   <ArrowUpRight className="h-4 w-4" />
