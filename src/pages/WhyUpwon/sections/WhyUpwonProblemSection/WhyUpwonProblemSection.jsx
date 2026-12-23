@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { m as motion, useReducedMotion } from 'framer-motion';
 import {
   Users,
@@ -149,12 +150,16 @@ export default function WhyUpwonProblemSection() {
 
   /* ================= PIECES ================= */
 
-  const renderStage = ({ label, detail, Icon, panel, tile }) => (
+  const renderStage = ({ label, detail, Icon, panel, tile }, isLast) => (
     <motion.article
       key={label}
       variants={stageVariants}
       whileHover="hover"
-      className={`flex min-w-0 flex-1 items-center gap-3.5 rounded-[16px] ${panel} px-4 py-4 lg:px-3.5 xl:gap-4 xl:px-4`}
+      // Icon above the text from lg up: five across leaves no room beside it.
+      // The fifth card fills its row in the two-column layout.
+      className={`flex min-w-0 items-center gap-3.5 rounded-[16px] ${panel} p-4 ${
+        isLast ? 'sm:col-span-2 lg:col-span-1' : ''
+      } lg:flex-col lg:items-start xl:flex-1`}
     >
       <span
         className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] ${tile} shadow-[0_6px_16px_rgba(25,35,55,0.14)]`}
@@ -182,7 +187,7 @@ export default function WhyUpwonProblemSection() {
     <motion.div
       key={label}
       variants={gapVariants}
-      className="relative hidden w-[104px] shrink-0 self-center lg:block xl:w-[128px]"
+      className="relative hidden w-[104px] shrink-0 self-center xl:block"
     >
       <span className="mx-auto block w-fit whitespace-nowrap rounded-full bg-[#fdeee4] px-2.5 py-1 text-[10.5px] font-semibold leading-none text-[#c2410c]">
         {label}
@@ -262,23 +267,20 @@ export default function WhyUpwonProblemSection() {
         </motion.div>
 
         {/* ================= BROKEN WORKFLOW ================= */}
-        {/* Connectors only appear once the row is genuinely horizontal;
-            below lg the stages stack and the breaks would read as noise. */}
+        {/* Connectors only appear at xl, where five cards and four breaks fit
+            on one line; below that the cards sit in a plain grid. */}
         <motion.div
           variants={flowGroup}
           initial="hidden"
           whileInView="visible"
           viewport={VIEWPORT}
-          className="mt-10 grid gap-3 sm:grid-cols-2 lg:mt-12 lg:flex lg:items-stretch lg:gap-0"
+          className="mt-10 grid gap-3 sm:grid-cols-2 lg:mt-12 lg:grid-cols-5 xl:flex xl:items-stretch xl:gap-0"
         >
           {STAGES.map((stage, index) => (
-            <div
-              key={stage.label}
-              className="contents lg:flex lg:min-w-0 lg:flex-1 lg:items-stretch"
-            >
-              {renderStage(stage)}
+            <Fragment key={stage.label}>
+              {renderStage(stage, index === STAGES.length - 1)}
               {GAPS[index] && renderGap(GAPS[index])}
-            </div>
+            </Fragment>
           ))}
         </motion.div>
 
@@ -305,13 +307,13 @@ export default function WhyUpwonProblemSection() {
           initial="hidden"
           whileInView="visible"
           viewport={VIEWPORT}
-          className="mt-7 grid auto-rows-fr gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-navy-950/[0.07]"
+          className="mt-7 grid auto-rows-fr gap-x-8 gap-y-8 sm:grid-cols-2 xl:grid-cols-4 xl:divide-x xl:divide-navy-950/[0.07]"
         >
           {FRICTIONS.map(({ title, detail, Icon }, index) => (
             <motion.article
               key={title}
               variants={fadeUp}
-              className="flex h-full min-w-0 items-start gap-4 lg:pl-8 lg:first:pl-0"
+              className="flex h-full min-w-0 items-start gap-4 xl:pl-8 xl:first:pl-0"
             >
               <span className="num-display shrink-0 pt-0.5 text-[26px] font-bold leading-none tracking-tight text-navy-950/20">
                 0{index + 1}
