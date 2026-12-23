@@ -99,7 +99,7 @@ export default function TrustEstablishers() {
         </motion.div>
 
         {/* Panels */}
-        <div className="mx-auto mt-12 grid max-w-5xl gap-5 lg:grid-cols-2 lg:items-stretch">
+        <div className="mx-auto mt-12 grid max-w-5xl grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-2 lg:items-stretch">
           {/* Compliance badges */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}

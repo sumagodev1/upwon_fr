@@ -106,16 +106,16 @@ export default function NonFoodFmcgBenefitsSection({ section = null }) {
             key={`${label}-${index}`}
             variants={cardVariants}
             whileHover="hover"
-            className="flex min-w-0 items-center gap-4 rounded-[16px] bg-white/95 px-5 py-5 shadow-[0_10px_30px_rgba(25,35,55,0.08)] backdrop-blur-[2px] transition-shadow duration-300 hover:shadow-[0_16px_40px_rgba(25,35,55,0.13)] sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.667rem)] lg:px-6 lg:py-6"
+            className="flex min-w-0 items-center gap-4 rounded-[16px] bg-white/95 px-5 py-5 shadow-[0_10px_30px_rgba(25,35,55,0.08)] backdrop-blur-[2px] transition-shadow duration-300 hover:shadow-[0_16px_40px_rgba(25,35,55,0.13)] sm:w-[calc(50%-0.5rem)] xl:w-[calc(33.333%-0.667rem)] xl:gap-3 xl:px-4 min-[1440px]:gap-4 min-[1440px]:px-6 min-[1440px]:py-6"
           >
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#eef2fb] lg:h-14 lg:w-14">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#eef2fb] xl:h-10 xl:w-10 min-[1440px]:h-14 min-[1440px]:w-14">
               <Icon
-                className="h-6 w-6 text-navy-800 lg:h-7 lg:w-7"
+                className="h-6 w-6 text-navy-800 xl:h-5 xl:w-5 min-[1440px]:h-7 min-[1440px]:w-7"
                 strokeWidth={1.6}
               />
             </span>
 
-            <span className="h-display min-w-0 text-[13.5px] font-semibold leading-snug text-navy-950 sm:text-[14px] lg:text-[15px]">
+            <span className="h-display min-w-0 text-[13.5px] font-semibold leading-snug text-navy-950 sm:text-[14px] xl:text-[12.5px] min-[1440px]:text-[15px]">
               {label}
             </span>
           </motion.div>
@@ -132,7 +132,7 @@ export default function NonFoodFmcgBenefitsSection({ section = null }) {
           and drives the section's height, so it fills the frame edge
           to edge with nothing cropped. The copy is laid over it.
       ========================================================= */}
-      <div className="relative hidden w-full lg:block">
+      <div className="relative hidden w-full xl:block">
         <img
           src="/images/non_fmcg_bene.webp"
           alt=""
@@ -151,7 +151,7 @@ export default function NonFoodFmcgBenefitsSection({ section = null }) {
           MOBILE / TABLET — the columns stack far taller than the
           artwork, so it sits behind as a cover layer instead.
       ========================================================= */}
-      <div className="relative block w-full py-12 sm:py-16 lg:hidden">
+      <div className="relative block w-full py-12 sm:py-16 xl:hidden">
         <div className="pointer-events-none absolute inset-0">
           <img
             src="/images/non_fmcg_bene.webp"

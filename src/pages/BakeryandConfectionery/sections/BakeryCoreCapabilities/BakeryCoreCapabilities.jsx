@@ -136,7 +136,7 @@ export default function BakeryCoreCapabilities() {
                 {capability.number}
               </span>
 
-              <div className="flex h-full items-start gap-5">
+              <div className="flex h-full flex-col items-start gap-4 sm:flex-row sm:gap-5 lg:flex-col xl:flex-row">
 
                 {/* ================= ICON IMAGE ================= */}
                 <div
@@ -155,10 +155,10 @@ export default function BakeryCoreCapabilities() {
                 </div>
 
                 {/* ================= DIVIDER ================= */}
-                <div className="h-[185px] w-px shrink-0 bg-navy-950/10" />
+                <div className="hidden h-[185px] w-px shrink-0 bg-navy-950/10 sm:block lg:hidden xl:block" />
 
                 {/* ================= CONTENT ================= */}
-                <div className="flex-1 pr-1">
+                <div className="min-w-0 flex-1 pr-1 sm:pt-9 lg:pt-0 xl:pt-9">
                   <h3 className="h-display max-w-[210px] text-[21px] font-semibold leading-[1.25] text-navy-950">
                     {capability.title}
                   </h3>

@@ -57,7 +57,7 @@ function Strip({ stage, onClick }) {
     <button
       type="button"
       onClick={onClick}
-      className="hidden w-[92px] shrink-0 overflow-hidden rounded-2xl md:block lg:w-[120px]"
+      className="hidden w-[92px] shrink-0 overflow-hidden rounded-2xl lg:block xl:w-[120px]"
       aria-label={stage.label}
     >
       <img
@@ -130,7 +130,7 @@ export default function HrmsImplementation() {
             />
 
             {/* Centre */}
-            <div className="relative aspect-[16/10] w-full max-w-3xl overflow-hidden rounded-3xl shadow-enterprise">
+            <div className="relative aspect-[4/5] w-full max-w-3xl min-[400px]:aspect-square sm:aspect-[16/10] overflow-hidden rounded-3xl shadow-enterprise">
               <AnimatePresence mode="wait">
                 <motion.img
                   key={cur.card}
@@ -155,7 +155,7 @@ export default function HrmsImplementation() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.4, ease: EASE }}
-                  className="absolute inset-x-0 bottom-0 p-6 md:p-8"
+                  className="absolute inset-x-0 bottom-0 p-5 pr-16 md:p-8 md:pr-20"
                 >
                   <h3 className="h-display text-2xl leading-tight tracking-tight text-white md:text-[1.9rem]">
                     {cur.title}
@@ -190,7 +190,7 @@ export default function HrmsImplementation() {
 
           {/* Tab rail */}
           <div className="mt-8 border-t border-cream-300 pt-6">
-            <div className="grid grid-cols-5 gap-2 md:gap-4">
+            <div className="grid grid-cols-5 gap-1 md:gap-4">
               {STAGES.map((s, i) => {
                 const on = i === active;
 
@@ -219,7 +219,7 @@ export default function HrmsImplementation() {
                     />
 
                     <span
-                      className={`text-[11px] font-bold uppercase leading-tight tracking-[0.08em] transition-colors duration-300 md:text-[13px] ${
+                      className={`text-[9.5px] font-bold uppercase leading-tight tracking-normal sm:text-[11px] sm:tracking-[0.08em] transition-colors duration-300 md:text-[13px] ${
                         on ? 'text-navy-950' : 'text-navy-400'
                       }`}
                     >

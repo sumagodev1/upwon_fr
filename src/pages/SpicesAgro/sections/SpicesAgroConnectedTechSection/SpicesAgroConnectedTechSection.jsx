@@ -69,7 +69,7 @@ export default function SpicesAgroConnectedTechSection() {
 
       <motion.h2
         variants={fadeUp}
-        className="mt-4 h-display text-[28px] leading-[1.12] tracking-tight text-navy-950 sm:text-[32px] lg:text-[36.8px]"
+        className="mt-4 h-display text-[28px] leading-[1.12] tracking-tight text-navy-950 sm:text-[32px] lg:text-[27px] xl:text-[36.8px]"
       >
         Five Connected Solutions.{' '}
         <span className="gradient-text-orange">
@@ -79,7 +79,7 @@ export default function SpicesAgroConnectedTechSection() {
 
       <motion.p
         variants={fadeUp}
-        className="mt-4 max-w-xl text-[14.5px] leading-relaxed text-navy-600 sm:text-[15px]"
+        className="mt-4 max-w-xl text-[14.5px] leading-relaxed text-navy-600 sm:text-[15px] lg:mt-3 lg:text-[13.5px] lg:leading-normal xl:mt-4 xl:text-[15px] xl:leading-relaxed"
       >
         From suppliers and raw materials to processing, quality, warehouses,
         people, sales, distribution, and finished-product movement—keep every
@@ -104,9 +104,9 @@ export default function SpicesAgroConnectedTechSection() {
         >
           <Link
             to={to}
-            className="group flex h-full items-center gap-3 rounded-[16px] border border-navy-950/[0.06] bg-white px-3.5 py-4 shadow-[0_10px_30px_rgba(25,35,55,0.07)] transition-shadow duration-300 hover:shadow-[0_16px_40px_rgba(25,35,55,0.12)] sm:gap-4 sm:px-4 sm:py-5 lg:gap-5 lg:px-6 lg:py-9 xl:px-7 xl:py-11"
+            className="group flex h-full items-center gap-3 rounded-[16px] border border-navy-950/[0.06] bg-white px-3.5 py-4 shadow-[0_10px_30px_rgba(25,35,55,0.07)] transition-shadow duration-300 hover:shadow-[0_16px_40px_rgba(25,35,55,0.12)] sm:gap-4 sm:px-4 sm:py-5 lg:flex-col lg:justify-center lg:gap-3 lg:px-3 lg:py-5 lg:text-center xl:flex-row xl:justify-start xl:gap-5 xl:text-left xl:px-7 xl:py-11"
           >
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-[#f4f7fc] transition-transform duration-300 group-hover:scale-105 sm:h-12 sm:w-12 lg:h-[72px] lg:w-[72px] xl:h-20 xl:w-20">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-[#f4f7fc] transition-transform duration-300 group-hover:scale-105 sm:h-12 sm:w-12 lg:h-14 lg:w-14 xl:h-20 xl:w-20">
               <img
                 src={icon}
                 alt=""
@@ -117,7 +117,7 @@ export default function SpicesAgroConnectedTechSection() {
               />
             </span>
 
-            <span className="h-display min-w-0 text-[13.5px] font-semibold leading-snug text-navy-950 sm:text-[15px] lg:text-[18px] xl:text-[19px]">
+            <span className="h-display min-w-0 text-[13.5px] font-semibold leading-snug text-navy-950 sm:text-[15px] lg:text-[16px] xl:text-[19px]">
               {label}
             </span>
           </Link>

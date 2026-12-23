@@ -197,7 +197,7 @@ export default function EngineeringProofStrip() {
               <motion.article
                 key={index}
                 variants={fadeUp}
-                className="flex h-full min-w-0 items-start gap-4 rounded-[16px] border border-navy-950/[0.06] bg-white p-5 shadow-[0_10px_28px_rgba(25,35,55,0.06)]"
+                className="flex h-full min-w-0 items-start gap-4 rounded-[16px] border border-navy-950/[0.06] bg-white p-5 sm:flex-col sm:gap-3 lg:flex-row lg:gap-4 shadow-[0_10px_28px_rgba(25,35,55,0.06)]"
               >
                 <span
                   className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px]"
@@ -213,7 +213,7 @@ export default function EngineeringProofStrip() {
                     initial={{ opacity: 0, y: d(8) }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.45, ease: EASE }}
-                    className="h-display text-[30px] font-extrabold leading-none tracking-tight text-navy-950 sm:text-[34px]"
+                    className="h-display text-[30px] font-extrabold leading-none tracking-tight text-navy-950 sm:text-[28px] xl:text-[34px]"
                   >
                     {figure.value}
                   </motion.p>

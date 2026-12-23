@@ -46,7 +46,7 @@ function Step({ s, i }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.6, delay: i * 0.35, ease: EASE }}
-      className="group flex-1"
+      className="group min-w-0 flex-1"
     >
       <div className="flex h-44 w-full items-center justify-center overflow-hidden rounded-xl border border-cream-200 bg-white p-4">
         <img
@@ -94,9 +94,9 @@ export default function WmsApproach() {
           </motion.div>
 
           {/* Flow */}
-          <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:gap-3">
+          <div className="grid gap-8 sm:grid-cols-2 sm:gap-x-6 xl:flex xl:items-start xl:gap-3">
             {STEPS.map((s, i) => (
-              <div key={s.num} className="flex flex-1 items-start gap-3">
+              <div key={s.num} className="flex min-w-0 flex-1 items-start gap-3">
                 <Step s={s} i={i} />
                 {i < STEPS.length - 1 && (
                   <motion.span
@@ -104,7 +104,7 @@ export default function WmsApproach() {
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true, margin: '-40px' }}
                     transition={{ duration: 0.4, delay: 0.3 + i * 0.35 }}
-                    className="mt-16 hidden shrink-0 text-cream-400 sm:block"
+                    className="mt-16 hidden shrink-0 text-cream-400 xl:block"
                   >
                     <ArrowRight className="h-6 w-6" strokeWidth={1.5} />
                   </motion.span>

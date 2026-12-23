@@ -7,6 +7,7 @@ import {
   FileBarChart,
   FileText,
   AlertCircle,
+  CheckCircle2,
   ArrowRight,
 } from 'lucide-react';
 import Container from '../../../../components/shared/Container/Container.jsx';
@@ -250,7 +251,7 @@ export default function WhyUpwonDifference() {
             initial="hidden"
             whileInView="visible"
             viewport={VIEWPORT}
-            className="why-panel-left relative order-1 min-w-0 overflow-hidden rounded-[24px] bg-gradient-to-br from-[#fdf0ec] via-[#fdf6f3] to-[#fbfcfd]"
+            className="why-panel why-panel-left relative order-1 min-w-0 overflow-hidden rounded-[24px] bg-gradient-to-br from-[#fdf0ec] via-[#fdf6f3] to-[#fbfcfd]"
           >
             <div className="relative p-6 sm:p-7 lg:p-8">
               <span className="inline-flex items-center rounded-full bg-[#fde3e3] px-3 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#d0433f]">
@@ -271,7 +272,7 @@ export default function WhyUpwonDifference() {
                 initial="hidden"
                 whileInView="visible"
                 viewport={VIEWPORT}
-                className="relative mt-6 aspect-[632/380] w-full [container-type:inline-size] sm:mt-7"
+                className="why-art relative mt-6 aspect-[632/380] w-full [container-type:inline-size] sm:mt-7"
               >
                 {/* Dashed links, drawn behind everything and marching slowly
                     so the broken flow reads as movement without pulling focus */}
@@ -379,6 +380,45 @@ export default function WhyUpwonDifference() {
                   </motion.span>
                 ))}
               </motion.div>
+
+              {/* ---------- Same content as a list, where the panel is too
+                  narrow for the scatter to stay readable ---------- */}
+              <div className="why-list mt-6">
+                <ul className="grid grid-cols-1 gap-2.5 min-[400px]:grid-cols-2">
+                  {BEFORE_CARDS.map(({ label, detail, Icon, tile, ink }) => (
+                    <li
+                      key={label}
+                      className="flex min-w-0 items-center gap-3 rounded-[12px] bg-white p-3 last:col-span-full shadow-[0_6px_18px_rgba(25,35,55,0.07)]"
+                    >
+                      <span
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] ${tile}`}
+                      >
+                        <Icon className={`h-[18px] w-[18px] ${ink}`} strokeWidth={1.9} />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block h-display text-[14px] font-bold leading-tight tracking-tight text-navy-950">
+                          {label}
+                        </span>
+                        <span className="mt-0.5 block text-[12px] leading-snug text-navy-600">
+                          {detail}
+                        </span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {BEFORE_PILLS.map(({ label }) => (
+                    <li
+                      key={label}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#fdeaea] px-3 py-1.5 text-[12px] font-semibold leading-none text-[#d0433f]"
+                    >
+                      <AlertCircle className="h-3.5 w-3.5 shrink-0" strokeWidth={2.2} />
+                      {label}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </motion.div>
 
@@ -408,7 +448,7 @@ export default function WhyUpwonDifference() {
             initial="hidden"
             whileInView="visible"
             viewport={VIEWPORT}
-            className="why-panel-right order-3 min-w-0 overflow-hidden rounded-[24px] bg-[#edf6f3]"
+            className="why-panel why-panel-right order-3 min-w-0 overflow-hidden rounded-[24px] bg-[#edf6f3]"
           >
             <div className="p-6 pb-0 sm:p-7 sm:pb-0 lg:p-8 lg:pb-0">
               <span className="inline-flex items-center rounded-full bg-[#d4ece0] px-3 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#1b7a55]">
@@ -432,7 +472,7 @@ export default function WhyUpwonDifference() {
               viewport={VIEWPORT}
               /* Inset a little so the panel's angled left edge clears the
                  artwork's leftmost card */
-              className="relative mx-3 mt-4 aspect-[747/430] overflow-hidden [container-type:inline-size] sm:mx-4 lg:mx-5"
+              className="why-art relative mx-3 mt-4 aspect-[747/430] overflow-hidden [container-type:inline-size] sm:mx-4 lg:mx-5"
             >
               <img
                 src="/images/why_everything_connect.webp"
@@ -471,13 +511,35 @@ export default function WhyUpwonDifference() {
               ))}
             </motion.div>
 
+            {/* ---------- Same benefits as a list on narrow panels ---------- */}
+            <div className="why-list mx-6 mb-6 mt-5 sm:mx-7 lg:mx-8">
+              <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
+              {CONNECT_CARDS.map(({ title, detail }) => (
+                <li
+                  key={title}
+                  className="flex gap-3 rounded-[12px] bg-white p-3.5 sm:last:col-span-full shadow-[0_6px_18px_rgba(25,35,55,0.06)]"
+                >
+                  <CheckCircle2 className="mt-px h-5 w-5 shrink-0 text-[#1c9f6b]" strokeWidth={2} />
+                  <span className="min-w-0">
+                    <span className="block h-display text-[14.5px] font-bold leading-tight tracking-tight text-navy-950">
+                      {title}
+                    </span>
+                    <span className="mt-1 block text-[13px] leading-snug text-navy-600">
+                      {detail}
+                    </span>
+                  </span>
+                </li>
+              ))}
+              </ul>
+            </div>
+
             <div className="flex items-center gap-4 px-6 pb-6 sm:px-7 sm:pb-7 lg:px-8 lg:pb-8">
               <span
                 aria-hidden="true"
                 className="h-px flex-1 bg-navy-950/[0.09]"
               />
 
-              <p className="whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.2em] text-navy-500">
+              <p className="text-center text-[10px] font-semibold uppercase tracking-[0.2em] text-navy-500">
                 Same people. A stronger tomorrow.
               </p>
 
@@ -493,6 +555,20 @@ export default function WhyUpwonDifference() {
       <style>{`
         @keyframes upwon-dash {
           to { stroke-dashoffset: -26; }
+        }
+
+        /* The artwork needs about 540px of panel before its labels are
+           readable. The panel's own width decides, not the screen's: two
+           panels side by side on a laptop are narrower than one on a tablet. */
+        .why-panel { container-type: inline-size; }
+        .why-list { display: none; }
+        @container (max-width: 539.98px) {
+          .why-art { display: none; }
+          .why-list { display: block; }
+        }
+        @media (max-width: 1023.98px) {
+          .why-art { display: none; }
+          .why-list { display: block; }
         }
 
         /* The two panels interlock around the centre arrow. Only once they

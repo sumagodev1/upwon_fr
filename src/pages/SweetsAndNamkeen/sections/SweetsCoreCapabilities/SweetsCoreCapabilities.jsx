@@ -186,7 +186,7 @@ export default function SweetsCoreCapabilities() {
 
       {/* ================= DIAGRAM + CAPABILITIES (lg and up) ================= */}
       {/* Wider than the shared Container so the copy either side has room */}
-      <div className="relative z-10 mx-auto hidden w-full max-w-[1560px] px-6 lg:block lg:px-8">
+      <div className="relative z-10 mx-auto hidden w-full max-w-[1560px] px-6 lg:px-8 min-[1360px]:block">
         <motion.div
           variants={group}
           initial="hidden"
@@ -218,7 +218,7 @@ export default function SweetsCoreCapabilities() {
       {/* ================= CAPABILITIES (below lg) ================= */}
       {/* The radial arrangement collapses at narrow widths, so the artwork
           leads and the capabilities follow as a plain list. */}
-      <Container className="relative z-10 lg:hidden">
+      <Container className="relative z-10 min-[1360px]:hidden">
         <motion.div
           initial={{ opacity: 0, scale: reduceMotion ? 1 : 0.96 }}
           whileInView={{ opacity: 1, scale: 1 }}
@@ -241,7 +241,7 @@ export default function SweetsCoreCapabilities() {
           initial="hidden"
           whileInView="visible"
           viewport={VIEWPORT}
-          className="mt-8 grid gap-4 sm:grid-cols-2"
+          className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
         >
           {ALL_CAPABILITIES.map(({ title, description }) => (
             <motion.article

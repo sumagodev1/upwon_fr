@@ -210,12 +210,12 @@ export default function FmcgWhyUpwon() {
           {/* ================= BOTTOM FLOW STRIP ================= */}
           <motion.div
             variants={chainGroup}
-            className="mt-8 flex flex-col gap-6 rounded-[18px] bg-[#fff5ee] px-5 py-6 lg:mt-10 lg:flex-row lg:items-center lg:gap-8 lg:px-8"
+            className="mt-8 flex flex-col gap-6 rounded-[18px] bg-[#fff5ee] px-5 py-6 lg:mt-10 lg:px-8 min-[1360px]:flex-row min-[1360px]:items-center min-[1360px]:gap-8"
           >
             {/* Statement */}
             <motion.div
               variants={chainItem}
-              className="flex items-center gap-4 lg:shrink-0 lg:border-r lg:border-orange-500/20 lg:pr-8"
+              className="flex items-center gap-4 min-[1360px]:shrink-0 min-[1360px]:border-r min-[1360px]:border-orange-500/20 min-[1360px]:pr-8"
             >
               <span className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white shadow-[0_6px_18px_rgba(232,90,42,0.14)]">
                 <Package className="h-7 w-7 text-navy-950" strokeWidth={1.5} />
@@ -231,14 +231,14 @@ export default function FmcgWhyUpwon() {
             </motion.div>
 
             {/* Chain */}
-            <div className="flex min-w-0 flex-1 flex-wrap items-start justify-center gap-y-4 lg:flex-nowrap lg:justify-between">
+            <div className="flex min-w-0 flex-1 flex-wrap items-start justify-center gap-y-4 min-[1360px]:flex-nowrap min-[1360px]:justify-between">
               {FLOW_CHAIN.map(({ label, Icon }, index) => (
                 <motion.div
                   key={label}
                   variants={chainItem}
                   className="flex items-center"
                 >
-                  <div className="flex w-[86px] flex-col items-center text-center sm:w-[100px]">
+                  <div className="flex w-[86px] flex-col items-center text-center sm:w-[100px] lg:w-[86px] min-[1440px]:w-[100px]">
                     <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-[0_4px_14px_rgba(25,35,55,0.08)]">
                       <Icon className="h-5 w-5 text-navy-950" strokeWidth={1.6} />
                     </span>

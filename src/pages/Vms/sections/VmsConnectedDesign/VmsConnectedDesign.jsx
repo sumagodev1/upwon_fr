@@ -311,11 +311,11 @@ export default function VmsConnectedDesign() {
                         delay: 0.1,
                         ease: EASE,
                     }}
-                    className="relative mt-14 min-h-[660px] lg:mt-16 lg:min-h-[430px]"
+                    className="relative mt-14 lg:mt-16 xl:min-h-[430px]"
                 >
                     {/* Desktop dotted connections */}
                     <svg
-                        className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
+                        className="pointer-events-none absolute inset-0 hidden h-full w-full xl:block"
                         viewBox="0 0 1400 430"
                         preserveAspectRatio="none"
                     >
@@ -373,13 +373,13 @@ export default function VmsConnectedDesign() {
                     {/* Mobile / Tablet connector hint */}
                     <div className="absolute left-1/2 top-[150px] hidden h-[300px] border-l-2 border-dotted border-[#b7c5df] lg:hidden" />
 
-                    <div className="relative grid gap-7 lg:grid-cols-[0.95fr_0.72fr_1.05fr_0.95fr] lg:grid-rows-2 lg:items-center lg:gap-x-[65px] lg:gap-y-6">
+                    <div className="relative grid gap-5 md:grid-cols-2 md:gap-7 xl:grid-cols-[0.95fr_0.72fr_1.05fr_0.95fr] xl:grid-rows-2 xl:items-center xl:gap-x-[65px] xl:gap-y-6">
                         {/* Step 1 */}
                         <WorkflowCard
                             item={FLOW_ITEMS[0]}
                             active={activeStep === 0}
                             onClick={() => setActiveStep(0)}
-                            className="lg:row-span-2"
+                            className="xl:row-span-2"
                         >
                             <div className="mt-6 rounded-xl bg-[#f3f5f8] px-4 py-3">
                                 <div className="flex items-center justify-between text-[13px]">
@@ -408,7 +408,7 @@ export default function VmsConnectedDesign() {
                             item={FLOW_ITEMS[1]}
                             active={activeStep === 1}
                             onClick={() => setActiveStep(1)}
-                            className="lg:row-span-2"
+                            className="xl:row-span-2"
                             centered
                         >
                             <div className="mt-5 border-t border-[#ece3e2] pt-4 text-center">
@@ -440,7 +440,7 @@ export default function VmsConnectedDesign() {
                             item={FLOW_ITEMS[4]}
                             active={activeStep === 4}
                             onClick={() => setActiveStep(4)}
-                            className="lg:col-start-4 lg:row-span-2"
+                            className="order-last md:col-span-2 xl:order-none xl:col-span-1 xl:col-start-4 xl:row-span-2"
                         >
                             <div className="mt-4 rounded-lg bg-[#f0edfb] px-4 py-2.5 text-center">
                                 <span className="text-[17px] font-bold text-[#57419d]">
@@ -454,7 +454,7 @@ export default function VmsConnectedDesign() {
                             item={FLOW_ITEMS[3]}
                             active={activeStep === 3}
                             onClick={() => setActiveStep(3)}
-                            className="lg:col-start-3"
+                            className="xl:col-start-3"
                         >
                             <div className="mt-4 rounded-lg bg-[#edf7f0] px-4 py-2.5 text-center">
                                 <span className="text-[16px] font-bold text-[#267344]">
@@ -477,7 +477,7 @@ export default function VmsConnectedDesign() {
                     }}
                     className="mt-10 rounded-[18px] border border-[#d9e0e9] bg-white/75 px-6 py-5 shadow-[0_14px_45px_rgba(39,58,91,0.06)] backdrop-blur-sm lg:mt-12 lg:px-7"
                 >
-                    <div className="grid items-center gap-6 lg:grid-cols-[1.25fr_auto_1.35fr]">
+                    <div className="grid items-center gap-6 xl:grid-cols-[1.25fr_auto_1.35fr]">
                         <div className="flex items-center gap-4">
                             <div className="flex h-[54px] w-[54px] shrink-0 items-center justify-center rounded-full bg-[#e9eef7] text-[#315da8]">
                                 <Users size={26} strokeWidth={1.7} />
@@ -494,7 +494,7 @@ export default function VmsConnectedDesign() {
                             </div>
                         </div>
 
-                        <div className="hidden h-[58px] w-px bg-[#d9e0e9] lg:block" />
+                        <div className="hidden h-[58px] w-px bg-[#d9e0e9] xl:block" />
 
                         <div className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
                             <Benefit

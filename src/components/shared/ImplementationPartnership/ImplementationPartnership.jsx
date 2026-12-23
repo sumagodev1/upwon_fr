@@ -60,7 +60,7 @@ function StageCard({ stage, active }) {
   return (
     <div
       className={`overflow-hidden rounded-3xl bg-white shadow-enterprise ${
-        active ? 'w-[520px] p-4' : 'w-[420px] p-3'
+        active ? 'w-full p-3 sm:p-4' : 'w-[420px] p-3'
       }`}
     >
       <div className="relative overflow-hidden rounded-2xl">
@@ -139,7 +139,7 @@ export default function ImplementationPartnership() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.6, ease: EASE }}
-          className="mt-8 overflow-hidden rounded-[2rem] bg-[#eef0f4] p-6 md:p-8"
+          className="mt-8 overflow-hidden rounded-[2rem] bg-[#eef0f4] p-4 sm:p-6 md:p-8"
           onMouseEnter={() => {
             hovering.current = true;
           }}
@@ -147,7 +147,7 @@ export default function ImplementationPartnership() {
             hovering.current = false;
           }}
         >
-          <div className="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+          <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-10">
             {/* Left — all stages open, active one highlighted */}
             <div className="space-y-3">
               {STAGES.map((s, i) => {
@@ -157,7 +157,7 @@ export default function ImplementationPartnership() {
                     key={s.n}
                     type="button"
                     onClick={() => setActive(i)}
-                    className={`block w-full max-w-sm rounded-2xl border p-5 text-left shadow-sm transition-all ${
+                    className={`block w-full rounded-2xl lg:max-w-sm border p-5 text-left shadow-sm transition-all ${
                       on
                         ? 'border-orange-300 bg-white ring-2 ring-orange-400/60'
                         : 'border-transparent bg-white/60 hover:bg-white'
@@ -180,17 +180,17 @@ export default function ImplementationPartnership() {
             </div>
 
             {/* Right — coverflow carousel */}
-            <div className="relative mx-auto flex min-h-[620px] w-full max-w-3xl items-center justify-center overflow-hidden py-4">
+            <div className="relative mx-auto flex min-h-[330px] w-full sm:min-h-[560px] max-w-3xl items-center justify-center overflow-hidden py-4">
               {/* Peeking neighbours */}
               <div
                 aria-hidden
-                className="pointer-events-none absolute left-0 top-1/2 -translate-x-[72%] -translate-y-1/2 scale-95 opacity-40 blur-[1px]"
+                className="pointer-events-none absolute left-0 top-1/2 hidden sm:block -translate-x-[72%] -translate-y-1/2 scale-95 opacity-40 blur-[1px]"
               >
                 <StageCard stage={STAGES[prev]} active={false} />
               </div>
               <div
                 aria-hidden
-                className="pointer-events-none absolute right-0 top-1/2 translate-x-[72%] -translate-y-1/2 scale-95 opacity-40 blur-[1px]"
+                className="pointer-events-none absolute right-0 top-1/2 hidden sm:block translate-x-[72%] -translate-y-1/2 scale-95 opacity-40 blur-[1px]"
               >
                 <StageCard stage={STAGES[next]} active={false} />
               </div>
@@ -203,7 +203,7 @@ export default function ImplementationPartnership() {
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.94, y: -12 }}
                   transition={{ duration: 0.45, ease: EASE }}
-                  className="relative z-20"
+                  className="relative z-20 w-full max-w-[520px]"
                 >
                   <StageCard stage={stage} active />
                 </motion.div>
@@ -214,7 +214,7 @@ export default function ImplementationPartnership() {
                 type="button"
                 onClick={() => go(-1)}
                 aria-label="Previous stage"
-                className="absolute left-1 top-1/2 z-30 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-navy-800 shadow-md transition-colors hover:bg-white"
+                className="absolute left-1 top-[34%] z-30 sm:top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-navy-800 shadow-md transition-colors hover:bg-white"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -222,7 +222,7 @@ export default function ImplementationPartnership() {
                 type="button"
                 onClick={() => go(1)}
                 aria-label="Next stage"
-                className="absolute right-1 top-1/2 z-30 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-navy-800 shadow-md transition-colors hover:bg-white"
+                className="absolute right-1 top-[34%] z-30 sm:top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-navy-800 shadow-md transition-colors hover:bg-white"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>

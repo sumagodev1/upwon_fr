@@ -124,7 +124,7 @@ export default function VmsOperationalReality() {
             delay: 0.1,
             ease: EASE,
           }}
-          className="mx-auto mt-12 grid max-w-[1240px] grid-cols-1 overflow-hidden lg:h-[608px] lg:grid-cols-[670px_1fr]"
+          className="mx-auto mt-12 grid max-w-[1240px] grid-cols-1 overflow-hidden lg:grid-cols-2 xl:h-[608px] xl:grid-cols-[670px_1fr]"
         >
           {/* Left Image */}
           <div className="relative overflow-hidden bg-white lg:h-full">

@@ -111,7 +111,7 @@ export default function VmsCtaSection({ section = null }) {
                                 }}
                                 className="
                                     mt-4
-                                    max-w-2xl
+                                    max-w-xl
                                     text-base
                                     leading-relaxed
                                     text-navy-600

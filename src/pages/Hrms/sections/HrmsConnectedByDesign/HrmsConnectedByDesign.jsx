@@ -153,7 +153,7 @@ export default function HrmsConnectedByDesign() {
           <Op>=</Op>
 
           {/* Dark ERP card */}
-          <div className="rounded-2xl bg-navy-950 p-6 text-white lg:flex-[1.6]">
+          <div className="rounded-2xl bg-navy-950 p-4 text-white sm:p-6 lg:flex-[1.6]">
             <p className="text-center text-xl font-extrabold tracking-tight">
               Up<span className="text-orange-500">Won</span> ERP
             </p>
@@ -161,11 +161,11 @@ export default function HrmsConnectedByDesign() {
               Unified Business Data Model
             </p>
 
-            <div className="mt-5 flex items-stretch gap-2">
+            <div className="mt-5 flex flex-col items-stretch gap-1.5 min-[420px]:flex-row min-[420px]:gap-2">
               <MiniCard icon={Boxes} label="Material Cost" />
-              <div className="flex items-center text-lg font-light text-cream-100/50">+</div>
+              <div className="flex items-center justify-center text-lg font-light text-cream-100/50">+</div>
               <MiniCard icon={Users} label="Labour Cost" highlight />
-              <div className="flex items-center text-lg font-light text-cream-100/50">=</div>
+              <div className="flex items-center justify-center text-lg font-light text-cream-100/50">=</div>
               <MiniCard icon={BarChart3} label="Production Cost" />
             </div>
 

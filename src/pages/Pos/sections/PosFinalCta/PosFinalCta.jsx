@@ -76,7 +76,7 @@ export default function PosFinalCta({ section = null }) {
 
         {/* Handwritten note the background arrow points to (desktop only) */}
         {noteLines.length > 0 && (
-          <div className="pointer-events-none absolute right-[4%] top-1/2 hidden -translate-y-1/2 -rotate-[8deg] lg:block xl:right-[7%]">
+          <div className="pointer-events-none absolute right-[4%] top-1/2 hidden -translate-y-1/2 -rotate-[8deg] xl:right-[7%] xl:block">
             <p
               className="text-2xl leading-[1.15] text-navy-900 xl:text-[26px]"
               style={{ fontFamily: "'Segoe Script', 'Bradley Hand', 'Brush Script MT', cursive" }}

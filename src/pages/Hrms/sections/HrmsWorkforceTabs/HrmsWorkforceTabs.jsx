@@ -154,7 +154,7 @@ export default function HrmsWorkforceTabs() {
         </motion.div>
 
         {/* Tabs */}
-        <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4">
+        <div className="mt-10 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 lg:grid-cols-4">
           {WORKFORCES.map((w, i) => {
             const Icon = w.icon;
             const on = i === active;
@@ -163,7 +163,7 @@ export default function HrmsWorkforceTabs() {
                 key={w.key}
                 type="button"
                 onClick={() => setActive(i)}
-                className="relative flex items-center gap-3 overflow-hidden rounded-2xl border bg-white px-4 py-4 text-left transition-all"
+                className="relative flex items-center gap-2.5 overflow-hidden rounded-2xl border bg-white px-3 py-3.5 sm:gap-3 sm:px-4 sm:py-4 text-left transition-all"
                 style={{ borderColor: on ? w.color : '#e6e3da' }}
               >
                 <span
@@ -172,7 +172,7 @@ export default function HrmsWorkforceTabs() {
                 >
                   <Icon className="h-5 w-5" strokeWidth={1.9} />
                 </span>
-                <span className="text-[15px] font-bold leading-tight text-navy-950">{w.tab}</span>
+                <span className="min-w-0 text-[13.5px] font-bold leading-tight text-navy-950 sm:text-[15px]">{w.tab}</span>
               </button>
             );
           })}
@@ -242,14 +242,14 @@ export default function HrmsWorkforceTabs() {
 
             {/* Quick-benefit strip */}
             <div
-              className="mt-4 grid grid-cols-2 gap-y-6 rounded-2xl px-5 py-6 sm:grid-cols-4"
+              className="mt-4 grid grid-cols-1 gap-y-5 rounded-2xl px-2 py-6 min-[420px]:grid-cols-2 sm:px-5 lg:grid-cols-4"
               style={{ background: tint(wf.color, 0.06) }}
             >
               {wf.strip.map(({ icon: Icon, t, d }, i) => (
                 <div
                   key={t}
                   className={`flex items-start gap-3 px-4 ${
-                    i > 0 ? 'sm:border-l sm:border-navy-900/10' : ''
+                    i > 0 ? 'lg:border-l lg:border-navy-900/10' : ''
                   }`}
                 >
                   <span className="mt-0.5 shrink-0" style={{ color: wf.color }}>

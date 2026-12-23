@@ -99,15 +99,17 @@ export default function PricingPage() {
                     : 'border-cream-300 bg-white'
                 }`}
               >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-orange-600">
+                    UpWon {t.name}
+                  </p>
                 {t.flag && (
-                  <span className="absolute right-5 top-5 inline-flex items-center gap-1 rounded-full border border-orange-300 bg-orange-100 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-orange-700">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-orange-300 bg-orange-100 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-orange-700">
                     <Sparkles className="h-3 w-3" />
                     {t.flag}
                   </span>
                 )}
-                <p className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-orange-600">
-                  UpWon {t.name}
-                </p>
+                </div>
                 <h3 className="mt-3 h-display text-2xl text-navy-950">{t.revenue}</h3>
                 <p className="mt-2 text-sm text-charcoal">{t.desc}</p>
 

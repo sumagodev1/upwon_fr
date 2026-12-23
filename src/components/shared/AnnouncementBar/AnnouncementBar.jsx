@@ -74,9 +74,9 @@ export default function AnnouncementBar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
               transition={{ duration: 0.4 }}
-              className="flex flex-1 items-center justify-center gap-3 truncate px-3"
+              className="flex min-w-0 flex-1 items-center justify-center gap-3 px-3 sm:truncate"
             >
-              <span className="truncate text-cream-100/90">{m.text}</span>
+              <span className="line-clamp-2 text-center text-[11.5px] leading-[14px] text-cream-100/90 sm:line-clamp-none sm:truncate sm:text-[14px] sm:leading-normal">{m.text}</span>
               <Link
                 to={m.link}
                 className="hidden shrink-0 items-center gap-1 font-semibold text-orange-400 hover:text-orange-300 sm:inline-flex"

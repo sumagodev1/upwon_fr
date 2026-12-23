@@ -206,10 +206,10 @@ export default function FmsCustomerOutcomes({ section }) {
                   transition={{ duration: 0.35, ease: EASE }}
                 >
                   {/* Stats */}
-                  <div className="mt-9 grid grid-cols-3 gap-4">
+                  <div className="mt-9 grid grid-cols-3 gap-3 sm:gap-4">
                     {story.stats.map((s) => (
                       <div key={s.label}>
-                        <p className="num-display text-2xl text-navy-950 md:text-[1.7rem]">
+                        <p className="num-display text-[13.5px] text-navy-950 min-[360px]:text-[15px] min-[400px]:text-lg sm:text-2xl md:text-[1.7rem] lg:text-[1.15rem] xl:text-[1.7rem]">
                           {s.value}
                         </p>
                         <p className="mt-1 text-[14px] leading-snug text-navy-500">{s.label}</p>

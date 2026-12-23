@@ -81,7 +81,7 @@ function CaseCard({ c, i }) {
         <p className="mt-1.5 text-base text-cream-100/80">{c.heroLabel}</p>
         {/* The rule and the small figures only when there are any to draw. */}
         {c.mini.length > 0 && (
-          <div className="mt-8 grid grid-cols-3 gap-2 border-t border-white/15 pt-5">
+          <div className="mt-8 flex flex-wrap justify-between gap-x-5 gap-y-3 border-t border-white/15 pt-5">
             {c.mini.map((m) => (
               <div key={m.l}>
                 <p className="num-display text-lg text-white">{m.v}</p>

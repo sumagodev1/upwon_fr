@@ -121,7 +121,7 @@ function TypeCard({ type, i }) {
         <p className="mt-1 text-[15px] font-bold text-navy-950">{type.name}</p>
         <span className="mt-2.5 block h-[3px] w-10 rounded-full" style={{ background: ORANGE }} />
 
-        <div className="mt-4 grid gap-x-5 gap-y-4 sm:grid-cols-2">
+        <div className="mt-4 grid gap-x-5 gap-y-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
           {type.points.map((p) => {
             const Icon = p.icon;
             return (

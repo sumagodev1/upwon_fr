@@ -110,7 +110,7 @@ export default function DairyIceCreamCtaSection({ section = null }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.65, delay: 0.05, ease: EASE }}
-                className="h-display text-[26px] leading-[1.1] tracking-tight text-navy-950 xl:text-[31px] 2xl:text-[36.8px]"
+                className="h-display text-[22px] leading-[1.1] tracking-tight text-navy-950 min-[1180px]:text-[26px] xl:text-[31px] 2xl:text-[36.8px]"
               >
                 {heading}
               </motion.h2>
@@ -121,7 +121,7 @@ export default function DairyIceCreamCtaSection({ section = null }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.1, ease: EASE }}
-                className="mt-4 text-[13.5px] leading-relaxed text-navy-600 lg:max-w-[80%] xl:max-w-[78%] xl:text-[15px] 2xl:text-base"
+                className="mt-2.5 text-[13px] leading-snug text-navy-600 min-[1180px]:mt-4 min-[1180px]:max-w-[80%] min-[1180px]:text-[13.5px] min-[1180px]:leading-relaxed xl:max-w-[78%] xl:text-[15px] 2xl:text-base"
               >
                 {section.subtext}
               </motion.p>
@@ -132,7 +132,7 @@ export default function DairyIceCreamCtaSection({ section = null }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.16, ease: EASE }}
-                className="mt-7 flex w-full flex-col items-stretch gap-3 xl:w-auto xl:flex-row xl:items-start"
+                className="mt-4 flex w-full flex-col items-stretch gap-2 min-[1180px]:mt-6 min-[1180px]:gap-3 xl:mt-7 xl:w-auto max-[1179px]:[&>a]:min-h-[42px] xl:flex-row xl:items-start"
               >
                 <CtaButtons {...buttons} />
               </motion.div>

@@ -65,7 +65,7 @@ export default function ConcentricRings() {
 
         {/* Split layout: live orbit diagram on the left, the ring cards (Core +
             two stacked — the original bento, resized) on the right. */}
-        <div className="mt-12 grid items-center gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10">
+        <div className="mt-12 grid items-center gap-8 xl:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] xl:gap-10">
           {/* ===== LEFT — live orbit, highlights the selected ring ===== */}
           <IndustryRingOrbit activeRing={activeRing} />
 
@@ -111,7 +111,7 @@ export default function ConcentricRings() {
             </p>
 
             {/* Industry chips — all sub-verticals, in two columns. */}
-            <div className="relative mt-4 grid grid-cols-2 gap-1.5">
+            <div className="relative mt-4 flex flex-wrap gap-1.5">
               {core.items.map((item, i) => (
                 <motion.span
                   key={item}
@@ -160,7 +160,7 @@ export default function ConcentricRings() {
                 </span>
               </div>
 
-              <div className="mt-4 grid grid-cols-2 gap-1.5">
+              <div className="mt-4 flex flex-wrap gap-1.5">
                 {extension.items.map((item) => (
                   <span
                     key={item}
@@ -202,7 +202,7 @@ export default function ConcentricRings() {
                 </span> 
               </div>
 
-              <div className="mt-4 grid grid-cols-2 gap-1.5">
+              <div className="mt-4 flex flex-wrap gap-1.5">
                 {expansion.items.map((item) => (
                   <span
                     key={item}

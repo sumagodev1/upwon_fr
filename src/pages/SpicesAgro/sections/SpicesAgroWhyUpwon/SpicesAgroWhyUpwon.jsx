@@ -100,14 +100,14 @@ export default function SpicesAgroWhyUpwon() {
 
             <motion.div
               variants={group}
-              className="mt-8 flex items-center gap-x-4 sm:gap-x-5"
+              className="mt-8 flex flex-col items-start gap-3 min-[440px]:flex-row min-[440px]:items-center min-[440px]:gap-x-4 sm:gap-x-5"
             >
               {PROMISES.map(({ label, Icon }, index) => (
                 <motion.div
                   key={label}
                   variants={fadeUp}
                   className={`flex min-w-0 items-center gap-2.5 ${
-                    index > 0 ? 'border-l border-navy-950/[0.1] pl-4 sm:pl-5' : ''
+                    index > 0 ? 'min-[440px]:border-l min-[440px]:border-navy-950/[0.1] min-[440px]:pl-4 sm:pl-5' : ''
                   }`}
                 >
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#fff2e9] sm:h-10 sm:w-10">
@@ -169,7 +169,7 @@ export default function SpicesAgroWhyUpwon() {
                 />
 
                 <p
-                  className="mt-[0.6em] font-semibold uppercase leading-[1.5] tracking-[0.14em] text-navy-500"
+                  className="mt-[0.6em] hidden font-semibold uppercase sm:block lg:hidden xl:block leading-[1.5] tracking-[0.14em] text-navy-500"
                   style={{ fontSize: HUB_NOTE_SIZE }}
                 >
                   From raw materials to every sales channel.

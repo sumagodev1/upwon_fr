@@ -139,7 +139,7 @@ export default function PosProofStrip({ section = null }) {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-50px' }}
                     transition={{ duration: 0.5, delay: i * 0.08, ease: EASE }}
-                    className={`px-4 text-center sm:px-5 ${i > 0 ? 'sm:border-l sm:border-cream-300' : ''}`}
+                    className={`px-4 text-center sm:px-3 md:px-5 lg:px-2 xl:px-5 ${i > 0 ? 'sm:border-l sm:border-cream-300' : ''}`}
                   >
                     <span
                       className="mx-auto grid h-14 w-14 place-items-center rounded-full"
@@ -147,7 +147,7 @@ export default function PosProofStrip({ section = null }) {
                     >
                       <Icon className="h-6 w-6" strokeWidth={1.8} />
                     </span>
-                    <p className="num-display mt-4 text-3xl md:text-[2.1rem]" style={{ color: ORANGE }}>
+                    <p className="num-display mt-4 text-[1.7rem] sm:text-2xl md:text-[2.1rem] lg:text-[1.4rem] xl:text-[2.1rem]" style={{ color: ORANGE }}>
                       {s.value}
                     </p>
                     <p className="mt-1 text-[14px] leading-snug text-navy-600">{s.label}</p>

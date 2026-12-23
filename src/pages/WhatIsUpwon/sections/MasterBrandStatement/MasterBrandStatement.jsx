@@ -155,7 +155,7 @@ export default function MasterBrandStatement() {
             transition={{ duration: 0.6, delay: 0.4 }}
             className="shine-effect mt-10 rounded-2xl border border-navy-100 bg-navy-950 shadow-enterprise"
           >
-            <div className="grid divide-y divide-white/[0.08] md:grid-cols-[auto_repeat(3,1fr)] md:divide-x md:divide-y-0">
+            <div className="grid divide-y divide-white/[0.08] lg:grid-cols-[auto_repeat(3,1fr)] lg:divide-x lg:divide-y-0">
               <div className="flex items-center gap-3 px-6 py-4 md:py-6">
                 <span className="h-2 w-2 rounded-full bg-orange-400 animate-pulse-slow" />
                 <p className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-cream-100/70">

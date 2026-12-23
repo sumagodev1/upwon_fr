@@ -365,7 +365,7 @@ export default function HeroSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-white pt-24 pb-8 md:pt-32 md:pb-10"
+      className="relative overflow-hidden bg-white pt-[136px] pb-8 md:pt-32 md:pb-10"
     >
       {/*
         Background — the slide's own image when it has one, otherwise the house

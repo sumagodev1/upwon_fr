@@ -164,14 +164,14 @@ export default function ClientsCasesSection() {
               <p className="mt-5 flex-1 text-[14px] italic text-charcoal">"{c.headline}"</p>
 
               {c.outcomes.length > 0 && (
-                <div className="mt-6 grid grid-cols-3 gap-2">
+                <div className="mt-6 grid grid-cols-1 gap-2 min-[380px]:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
                   {c.outcomes.map((o) => (
                     <div
                       key={`${o.value}-${o.label}`}
-                      className="rounded-lg border border-cream-300 bg-cream-100 px-2 py-2 text-center"
+                      className="rounded-lg border border-cream-300 bg-cream-100 px-1.5 py-2 text-center"
                     >
                       <p className="num-display text-sm text-orange-600">{o.value}</p>
-                      <p className="mt-0.5 text-[14px] leading-tight text-navy-600 line-clamp-2">
+                      <p className="mt-0.5 text-[12px] leading-tight text-navy-600">
                         {o.label}
                       </p>
                     </div>

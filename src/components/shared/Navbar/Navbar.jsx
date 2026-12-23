@@ -296,7 +296,7 @@ export default function Navbar() {
         <nav className="relative flex h-[84px] items-center justify-between">
           <Link
             to="/"
-            className="group transition-transform duration-300 hover:scale-[1.02]"
+            className="group shrink-0 transition-transform duration-300 hover:scale-[1.02]"
             aria-label="UpWon home"
           >
             <Logo variant={inDarkMode ? 'light' : 'dark'} size="lg" />
@@ -547,7 +547,7 @@ export default function Navbar() {
             {tollFree && (
               <a
                 href={telHref(tollFree.number)}
-                className={`group hidden items-center gap-2 rounded-md border px-3 py-2 text-[14px] font-semibold transition-colors xl:inline-flex ${inDarkMode
+                className={`group hidden items-center gap-2 whitespace-nowrap rounded-md border px-3 py-2 text-[14px] font-semibold transition-colors xl:inline-flex ${inDarkMode
                     ? 'border-white/20 bg-white/[0.06] text-white hover:bg-white/[0.10]'
                     : 'border-cream-300 bg-white text-navy-900 hover:border-orange-300 hover:bg-orange-50'
                   }`}
@@ -567,7 +567,7 @@ export default function Navbar() {
               </a>
             )}
 
-            <Link to="/demo" className="btn-primary !py-2.5 !text-[14px]">
+            <Link to="/demo" className="btn-primary whitespace-nowrap !px-4 !py-2.5 !text-[14px] xl:!px-5">
               Book Free Demo
               <ArrowUpRight className="h-4 w-4" />
             </Link>
@@ -593,7 +593,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: 'easeOut' }}
-            className="overflow-hidden border-t border-cream-300 bg-white/95 backdrop-blur-xl lg:hidden"
+            className="overflow-hidden border-t border-cream-300 bg-white lg:hidden"
           >
             <div className="container-max container-px py-6 max-h-[80vh] overflow-y-auto">
               <MobileGroup title="Platform · By Module">
@@ -654,10 +654,11 @@ export default function Navbar() {
                 {tollFree && (
                   <a
                     href={telHref(tollFree.number)}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-orange-300 bg-orange-50 px-5 py-3 text-sm font-semibold text-navy-900 transition-colors hover:bg-orange-100"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-orange-300 bg-orange-50 px-3 py-3 text-[13px] min-[360px]:px-5 min-[360px]:text-sm font-semibold text-navy-900 transition-colors hover:bg-orange-100"
                   >
-                    <PhoneCall className="h-4 w-4 text-orange-600" />
-                    Call Toll-Free · <span className="num-display">{tollFree.number}</span>
+                    <PhoneCall className="h-4 w-4 shrink-0 text-orange-600" />
+                    <span className="whitespace-nowrap">Call Toll-Free ·</span>
+                    <span className="num-display whitespace-nowrap">{tollFree.number}</span>
                   </a>
                 )}
                 <Link to="/demo" className="btn-primary w-full">
@@ -686,7 +687,7 @@ const DARK_LINK_SHADOW =
   '[text-shadow:0_1px_10px_rgba(15,21,53,0.55),_0_1px_2px_rgba(0,0,0,0.4)]';
 
 const navLinkCls = (inDarkMode) => ({ isActive }) =>
-  `relative inline-flex items-center whitespace-nowrap rounded-md px-3.5 py-2 text-[17px] font-semibold transition-colors ${inDarkMode
+  `relative inline-flex items-center whitespace-nowrap rounded-md px-2 py-2 text-[15px] font-semibold min-[1440px]:px-3.5 min-[1440px]:text-[17px] transition-colors ${inDarkMode
     ? isActive
       ? `text-white ${DARK_LINK_SHADOW}`
       : `text-white/85 hover:text-white ${DARK_LINK_SHADOW}`
@@ -694,7 +695,7 @@ const navLinkCls = (inDarkMode) => ({ isActive }) =>
       ? 'text-navy-950'
       : 'text-navy-600 hover:text-navy-950'
   } ${isActive
-    ? 'after:absolute after:bottom-0 after:left-3.5 after:right-3.5 after:h-[3px] after:rounded-full after:bg-orange-500 after:shadow-[0_0_10px_rgba(232,93,38,0.4)]'
+    ? 'after:absolute after:bottom-0 after:left-2 after:right-2 min-[1440px]:after:left-3.5 min-[1440px]:after:right-3.5 after:h-[3px] after:rounded-full after:bg-orange-500 after:shadow-[0_0_10px_rgba(232,93,38,0.4)]'
     : ''
   }`;
 
@@ -702,7 +703,7 @@ const navLinkCls = (inDarkMode) => ({ isActive }) =>
 // Resources dropdowns also show the active underline when the user is on one
 // of their child pages.
 const dropdownBtnCls = (inDarkMode, isActive) =>
-  `relative inline-flex items-center gap-1 whitespace-nowrap rounded-md px-3.5 py-2 text-[17px] font-semibold transition-colors ${inDarkMode
+  `relative inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2 py-2 text-[15px] font-semibold min-[1440px]:px-3.5 min-[1440px]:text-[17px] transition-colors ${inDarkMode
     ? isActive
       ? `text-white ${DARK_LINK_SHADOW}`
       : `text-white/85 hover:text-white ${DARK_LINK_SHADOW}`
@@ -710,7 +711,7 @@ const dropdownBtnCls = (inDarkMode, isActive) =>
       ? 'text-navy-950'
       : 'text-navy-600 hover:text-navy-950'
   } ${isActive
-    ? 'after:absolute after:bottom-0 after:left-3.5 after:right-6 after:h-[3px] after:rounded-full after:bg-orange-500 after:shadow-[0_0_10px_rgba(232,93,38,0.4)]'
+    ? 'after:absolute after:bottom-0 after:left-2 after:right-5 min-[1440px]:after:left-3.5 min-[1440px]:after:right-6 after:h-[3px] after:rounded-full after:bg-orange-500 after:shadow-[0_0_10px_rgba(232,93,38,0.4)]'
     : ''
   }`;
 

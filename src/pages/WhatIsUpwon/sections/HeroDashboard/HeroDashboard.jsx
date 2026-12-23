@@ -239,7 +239,7 @@ export default function HeroDashboard() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.9 }}
-        className="absolute -left-6 top-1/3 hidden rounded-lg border border-white/10 bg-navy-900/80 px-3 py-2 text-[14px] font-medium text-slate-200 shadow-enterprise backdrop-blur md:block"
+        className="absolute -top-5 left-1/2 hidden -translate-x-1/2 rounded-lg border border-white/10 bg-navy-900/80 px-3 py-2 text-[14px] font-medium text-slate-200 shadow-enterprise backdrop-blur md:block"
       >
         <span className="mr-1.5 inline-block h-1.5 w-1.5 translate-y-[-1px] rounded-full bg-emerald-400 animate-pulse" />
         24 plants online
@@ -248,7 +248,7 @@ export default function HeroDashboard() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 1 }}
-        className="absolute -right-4 bottom-10 hidden rounded-lg border border-white/10 bg-navy-900/80 px-3 py-2 text-[14px] font-medium text-slate-200 shadow-enterprise backdrop-blur md:block"
+        className="absolute -bottom-5 right-8 hidden rounded-lg border border-white/10 bg-navy-900/80 px-3 py-2 text-[14px] font-medium text-slate-200 shadow-enterprise backdrop-blur md:block"
       >
         <span className="mr-1.5 inline-block h-1.5 w-1.5 translate-y-[-1px] rounded-full bg-orange-500 animate-pulse" />
         ₹1.42L / minute

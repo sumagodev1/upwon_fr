@@ -1293,7 +1293,7 @@ function CapabilityCard({
                 group
                 relative
                 h-[365px]
-                w-[280px]
+                w-[236px] min-[360px]:w-[280px]
                 shrink-0
                 overflow-hidden
                 rounded-[16px]
@@ -1954,7 +1954,7 @@ export default function VmsCoreCapabilities({ section = null }) {
                     <div
                         className="
                             flex
-                            items-end
+                            flex-col items-start sm:flex-row sm:items-end
                             justify-between
                             gap-6
                             px-1

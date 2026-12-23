@@ -88,7 +88,7 @@ function InfoCard({ bar }) {
       animate={{ opacity: 1, y: '-50%', x: 0 }}
       exit={{ opacity: 0, y: '-50%', x: 12 }}
       transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-      className={`pointer-events-none absolute left-full top-1/2 z-40 hidden w-64 rounded-2xl border bg-[#0f1740]/95 p-5 backdrop-blur xl:ml-10 xl:block ${
+      className={`pointer-events-none absolute left-full top-1/2 z-40 hidden w-64 rounded-2xl border bg-[#0f1740]/95 p-5 backdrop-blur min-[1520px]:ml-10 min-[1520px]:block ${
         bar.highlight
           ? 'border-orange-400/50 shadow-[0_0_55px_-6px_rgba(249,115,22,0.7)]'
           : 'border-amber-400/40 shadow-2xl'
@@ -190,15 +190,18 @@ export default function MarketFragmentationBars() {
         {/* Chart */}
         <div ref={chartRef} className="relative mx-auto mt-14 max-w-4xl">
           {/* Titles row */}
-          <div className="flex gap-2 sm:gap-4 md:gap-6">
+          <div className="flex items-end gap-2 sm:gap-4 md:gap-6">
             {BARS.map((b, i) => (
               <div key={b.key} className="min-w-0 flex-1 text-center">
                 <p
-                  className={`truncate text-[14px] font-bold transition-colors sm:text-[14px] ${
+                  className={`text-[13px] font-bold leading-snug transition-colors sm:text-[14px] ${
                     hover === null || hover === i ? 'text-white' : 'text-white/40'
                   }`}
                 >
-                  {b.title}
+                  {/* Five titles do not fit side by side on a phone; the card
+                      below the chart spells the era out in full. */}
+                  <span className="md:hidden">{b.era}</span>
+                  <span className="hidden md:inline">{b.title}</span>
                 </p>
               </div>
             ))}
@@ -329,7 +332,7 @@ export default function MarketFragmentationBars() {
           </AnimatePresence>
 
           {/* Compact info panel below the chart — phone & tablet. */}
-          <div className="xl:hidden">
+          <div className="min-[1520px]:hidden">
             <AnimatePresence mode="wait">
               {shown !== null && (
                 <motion.div

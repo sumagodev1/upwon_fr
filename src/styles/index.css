@@ -406,3 +406,20 @@ main section.fade-up-section.section-revealed {
 .fms-wide .max-w-6xl {
   max-width: 100%;
 }
+
+/* Fixed-size headings. Most section headings are set to one desktop size, which
+   on a phone runs to five or six lines and can push a long word off the screen.
+   These shrink with the screen below 640px. Headings that already carry their
+   own sm:/lg: sizes use other class names above that width and are unaffected. */
+@media (max-width: 639.98px) {
+  .text-\[36\.8px\],
+  .text-\[36px\],
+  .text-\[38px\] {
+    font-size: clamp(27px, 8.2vw, 36px);
+  }
+  .text-\[32px\],
+  .text-\[33px\],
+  .text-\[34px\] {
+    font-size: clamp(25px, 7.6vw, 32px);
+  }
+}

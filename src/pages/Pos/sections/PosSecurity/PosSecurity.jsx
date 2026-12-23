@@ -208,13 +208,13 @@ export default function PosSecurity({ section = null }) {
         </motion.div>
 
         {/* Two panels */}
-        <div className="mt-12 grid gap-12 lg:grid-cols-2 lg:gap-0">
+        <div className="mt-12 grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-2 lg:gap-0">
           {/* Compliant by design */}
-          <div className="flex flex-col lg:pr-12">
+          <div className="flex min-w-0 flex-col lg:pr-12">
             <PanelLabel>{panelOneLabel}</PanelLabel>
             <div className="mt-8 flex flex-1 items-center">
-              <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-4 md:gap-8">
-                <div className="space-y-12">
+              <div className="grid w-full grid-cols-2 items-start gap-x-4 gap-y-8 sm:grid-cols-[1fr_auto_1fr] sm:items-center md:gap-8">
+                <div className="min-w-0 space-y-8 sm:space-y-12">
                   {badgesLeft.map((b) => (
                     <Badge key={b.title} item={b} />
                   ))}
@@ -225,10 +225,10 @@ export default function PosSecurity({ section = null }) {
                     alt="UpWon compliance shield"
                     loading="lazy"
                     decoding="async"
-                    className="w-28 shrink-0 md:w-44"
+                    className="order-first col-span-2 mx-auto w-28 shrink-0 sm:order-none sm:col-span-1 md:w-44 lg:w-32 xl:w-44"
                   />
                 )}
-                <div className="space-y-12">
+                <div className="min-w-0 space-y-8 sm:space-y-12">
                   {badgesRight.map((b) => (
                     <Badge key={b.title} item={b} />
                   ))}
@@ -238,7 +238,7 @@ export default function PosSecurity({ section = null }) {
           </div>
 
           {/* Connected to what you already use — the home page globe */}
-          <div className="lg:border-l lg:border-cream-300 lg:pl-12">
+          <div className="min-w-0 lg:border-l lg:border-cream-300 lg:pl-12">
             <PanelLabel>{panelTwoLabel}</PanelLabel>
             <div ref={wrapRef} className="mt-6 flex justify-center">
               <HexSphere size={sphereSize} nodeCount={nodeCount} logos={logos} />

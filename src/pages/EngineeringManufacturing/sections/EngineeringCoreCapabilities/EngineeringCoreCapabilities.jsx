@@ -118,9 +118,9 @@ const CAPABILITIES = [
 // The artwork's eight cards, in order - what a CMS capability is laid into.
 const RECTS = CAPABILITIES.map(({ rect }) => rect);
 
-const NUMBER_SIZE = 'clamp(7.5px, 0.9cqw, 12px)';
+const NUMBER_SIZE = 'clamp(8.5px, 0.9cqw, 12px)';
 const TITLE_SIZE = 'clamp(9.5px, 1.28cqw, 16.5px)';
-const DETAIL_SIZE = 'clamp(8px, 1.05cqw, 13.5px)';
+const DETAIL_SIZE = 'clamp(9px, 1.05cqw, 13.5px)';
 
 export default function EngineeringCoreCapabilities() {
   const reduceMotion = useReducedMotion();
@@ -200,7 +200,7 @@ export default function EngineeringCoreCapabilities() {
     <section className="relative overflow-hidden bg-white py-10 sm:py-12 lg:py-14">
       {/* Wider than the shared Container so the artwork's cards stay legible */}
       <div className="relative z-10 mx-auto w-full max-w-[1700px] px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-[0.58fr_1.42fr] lg:gap-8 xl:gap-10">
+        <div className="grid items-center gap-10 xl:grid-cols-[0.58fr_1.42fr]">
           {/* ================= LEFT — COPY ================= */}
           <motion.div
             variants={group}
@@ -248,7 +248,7 @@ export default function EngineeringCoreCapabilities() {
             initial="hidden"
             whileInView="visible"
             viewport={VIEWPORT}
-            className="relative hidden min-w-0 [container-type:inline-size] lg:block"
+            className="relative hidden min-w-0 [container-type:inline-size] xl:block"
           >
             <img
               src="/images/eng_core_capbabilities.webp"
@@ -308,7 +308,7 @@ export default function EngineeringCoreCapabilities() {
             initial="hidden"
             whileInView="visible"
             viewport={VIEWPORT}
-            className="grid auto-rows-fr gap-4 sm:grid-cols-2 lg:hidden"
+            className="grid auto-rows-fr gap-4 sm:grid-cols-2 xl:hidden"
           >
             {capabilities.map(
               ({ number, title, description, Icon, tint, ink }) => (

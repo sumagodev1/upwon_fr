@@ -147,7 +147,7 @@ export default function PosVsAlternatives({ section = null }) {
 
         {/* Star matrix */}
         <div className="mt-12 overflow-x-auto rounded-2xl border border-cream-300 bg-white shadow-enterprise [scrollbar-width:thin]">
-          <div className="min-w-[560px] md:min-w-[800px]">
+          <div className="min-w-[640px] sm:min-w-[720px] md:min-w-[800px]">
             {/* Header */}
             <div className="grid gap-px bg-cream-300" style={{ gridTemplateColumns: template }}>
               <div className="sticky left-0 z-20 bg-navy-950 px-3 py-4 shadow-[6px_0_10px_-6px_rgba(0,0,0,0.25)] sm:px-5">

@@ -122,7 +122,7 @@ export default function WhyUpwonHeroSection() {
   };
 
   return (
-    <section className="relative isolate flex overflow-hidden bg-white lg:aspect-[1983/793] lg:min-h-[580px] xl:min-h-[620px]">
+    <section className="relative isolate flex w-full overflow-hidden bg-white lg:aspect-[1983/793] lg:min-h-[580px] xl:min-h-[620px]">
       {/* ---------------- Artwork ---------------- */}
       <picture className="absolute inset-0 -z-10">
         <source
