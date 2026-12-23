@@ -6,6 +6,7 @@ import Footer from '../Footer/Footer.jsx';
 import AnnouncementBar from '../AnnouncementBar/AnnouncementBar.jsx';
 import FloatingActions from '../FloatingActions/FloatingActions.jsx';
 import ExitIntentPopup from '../ExitIntentPopup/ExitIntentPopup.jsx';
+import FirstVisitVideoPopup from '../FirstVisitVideoPopup/FirstVisitVideoPopup.jsx';
 import ScrollStickyBar from '../ScrollStickyBar/ScrollStickyBar.jsx';
 import ScrollToTop from '../ScrollToTop/ScrollToTop.jsx';
 import { initAnalytics, trackPageview } from '../../../lib/analytics.js';
@@ -101,6 +102,7 @@ export default function RootLayout() {
           <Footer />
           <FloatingActions />
           <ExitIntentPopup />
+          <FirstVisitVideoPopup />
           {showStickyBar && <ScrollStickyBar />}
         </div>
       </LazyMotion>

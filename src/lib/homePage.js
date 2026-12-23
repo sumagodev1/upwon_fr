@@ -495,6 +495,42 @@ export async function fetchFaqSection() {
   }
 }
 
+// The video the site ships for Industries We Serve (IndustriesVideoIntro.jsx),
+// which the first-visit popup falls back to.
+export const INDUSTRIES_VIDEO = '/video/video_test.mp4';
+
+/**
+ * The first-visit video popup's settings, or null when it is off.
+ *
+ * @returns {Promise<{video: string, delaySeconds: number,
+ *   durationSeconds: number} | null>}
+ */
+export async function fetchVideoPopup() {
+  // Same three rules as the other fetches: never during the SSG build, never
+  // throw, and unconfigured is a valid state.
+  if (typeof window === 'undefined') return null;
+  if (!BASE) return null;
+
+  try {
+    const res = await fetch(`${BASE}/public/home-page/video-popup`, {
+      headers: { Accept: 'application/json' },
+    });
+    if (!res.ok) return null;
+
+    const body = await res.json();
+    const popup = body && body.success === true ? body.data : null;
+    if (!popup || !(popup.delaySeconds >= 0) || !(popup.durationSeconds > 0)) return null;
+
+    return {
+      video: safeLink(popup.video) ?? INDUSTRIES_VIDEO,
+      delaySeconds: popup.delaySeconds,
+      durationSeconds: popup.durationSeconds,
+    };
+  } catch {
+    return null;
+  }
+}
+
 // A CTA band is only usable with its copy and a button label; the artwork and
 // the report are optional, because the component ships both of those itself.
 function isRenderableCta(section) {
