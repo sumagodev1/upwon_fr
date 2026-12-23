@@ -377,6 +377,69 @@ export async function fetchTestimonialsSection() {
   }
 }
 
+// Site-relative or absolute http(s), nothing else, so a bad row can never put a
+// `javascript:` URL in a link. The same guard as lib/clientsPage.js.
+function safeLink(value) {
+  if (typeof value !== 'string' || value.trim() === '') return null;
+  const url = value.trim();
+  if (url.startsWith('/')) return /^\/[/\\]/.test(url) ? null : url;
+  return /^https?:\/\//i.test(url) ? url : null;
+}
+
+const hasText = (value) => typeof value === 'string' && value.trim() !== '';
+
+// A result card needs everything but its link.
+function isRenderableOutcome(card) {
+  return (
+    card &&
+    ['brand', 'location', 'category', 'metricValue', 'metricLabel', 'quote'].every((field) =>
+      hasText(card[field]),
+    )
+  );
+}
+
+/**
+ * The published "Real Outcomes · Real Businesses" section, or null to mean
+ * "keep what you have".
+ *
+ * @returns {Promise<{eyebrow: string|null, headingLines: Array, subtext: string,
+ *   cards: Array<{brand: string, location: string, category: string,
+ *   metricValue: string, metricLabel: string, quote: string,
+ *   linkLabel: string|null, storyUrl: string|null}>} | null>}
+ */
+export async function fetchOutcomesSection() {
+  // Same three rules as the other fetches: never during the SSG build, never
+  // throw, and unconfigured is a valid state.
+  if (typeof window === 'undefined') return null;
+  if (!BASE) return null;
+
+  try {
+    const res = await fetch(`${BASE}/public/home-page/outcomes-section`, {
+      headers: { Accept: 'application/json' },
+    });
+    if (!res.ok) return null;
+
+    const body = await res.json();
+    // `data` is null when nothing is published.
+    const section = body && body.success === true ? body.data : null;
+    if (!section || !Array.isArray(section.headingLines) || section.headingLines.length === 0) {
+      return null;
+    }
+
+    const cards = Array.isArray(section.cards) ? section.cards.filter(isRenderableOutcome) : [];
+    if (cards.length === 0) return null;
+
+    return {
+      eyebrow: hasText(section.eyebrow) ? section.eyebrow : null,
+      headingLines: section.headingLines,
+      subtext: hasText(section.subtext) ? section.subtext : '',
+      cards: cards.map((card) => ({ ...card, storyUrl: safeLink(card.storyUrl) })),
+    };
+  } catch {
+    return null;
+  }
+}
+
 // An FAQ section is only usable with its copy and at least one question.
 function isRenderableFaq(section) {
   return (

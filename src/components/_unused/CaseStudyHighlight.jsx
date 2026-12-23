@@ -11,10 +11,42 @@ const HEADLINE_METRIC = {
   'u2-cake':    { value: '₹23 L',     label: 'Daily transactions handled' },
 };
 
+// The cards the site ships with, shown until the CMS answers.
+const DEFAULT_CARDS = ALL_CASES.map((c) => ({
+  brand: c.brand,
+  location: c.location,
+  category: c.category,
+  metricValue: HEADLINE_METRIC[c.slug].value,
+  metricLabel: HEADLINE_METRIC[c.slug].label,
+  quote: `${c.testimonial.quote.split('.')[0]}.`,
+  linkLabel: `Read the ${c.brand.split(' ')[0]} story`,
+  storyUrl: `/clients/${c.slug}`,
+}));
+
+// Fewer than three cards stay centred rather than leaving a gap on the right.
+const GRID = {
+  1: 'mx-auto max-w-md',
+  2: 'mx-auto max-w-4xl md:grid-cols-2',
+};
+
+const LINK_CLASS =
+  'inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-orange-600 transition-all duration-300 group-hover:translate-x-1 group-hover:text-orange-700';
+
+function StoryLink({ to, children }) {
+  return to.startsWith('/') ? (
+    <Link to={to} className={LINK_CLASS}>
+      {children}
+    </Link>
+  ) : (
+    <a href={to} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>
+      {children}
+    </a>
+  );
+}
+
 const BADGE = 'bg-orange-100 text-orange-700';
 
 function CaseCard({ c }) {
-  const metric = HEADLINE_METRIC[c.slug];
   const initial = c.brand.charAt(0);
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-cream-200 bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-xl md:p-7">
@@ -34,10 +66,10 @@ function CaseCard({ c }) {
       {/* The big headline metric */}
       <div className="relative mt-4">
         <p className="num-display text-4xl font-bold leading-none text-orange-600 md:text-5xl">
-          {metric.value}
+          {c.metricValue}
         </p>
         <p className="mt-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-navy-700">
-          {metric.label}
+          {c.metricLabel}
         </p>
       </div>
 
@@ -45,25 +77,38 @@ function CaseCard({ c }) {
       <div className="relative mt-4 rounded-xl border border-cream-300 bg-cream-100/50 p-3.5">
         <Quote className="absolute right-3 top-3 h-3.5 w-3.5 text-navy-300" />
         <p className="text-[14px] italic leading-relaxed text-navy-800">
-          &ldquo;{c.testimonial.quote.split('.')[0]}.&rdquo;
+          &ldquo;{c.quote}&rdquo;
         </p>
       </div>
 
       {/* Footer CTA — pinned to the bottom so it aligns across all cards. */}
-      <div className="relative mt-auto pt-5">
-        <Link
-          to={`/clients/${c.slug}`}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-orange-600 transition-all duration-300 group-hover:translate-x-1 group-hover:text-orange-700"
-        >
-          Read the {c.brand.split(' ')[0]} story
-          <ArrowUpRight className="h-3.5 w-3.5" />
-        </Link>
-      </div>
+      {c.linkLabel && c.storyUrl && (
+        <div className="relative mt-auto pt-5">
+          <StoryLink to={c.storyUrl}>
+            {c.linkLabel}
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </StoryLink>
+        </div>
+      )}
     </article>
   );
 }
 
-export default function CaseStudyHighlight() {
+/**
+ * "Real Outcomes · Real Businesses". Presentational: the home page's
+ * HomeOutcomesSection passes the CMS content, and the defaults are the copy
+ * the site ships with.
+ */
+export default function CaseStudyHighlight({
+  eyebrow = 'Real Outcomes · Real Businesses',
+  title = (
+    <>
+      The proof is in the <span className="gradient-text-orange">numbers.</span>
+    </>
+  ),
+  description = 'Three live stories. Three different stages of scale. Same operational spine.',
+  cards = DEFAULT_CARDS,
+}) {
   return (
     <section className="relative bg-white py-10 md:py-14">
       <Container className="relative">
@@ -75,23 +120,26 @@ export default function CaseStudyHighlight() {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="mx-auto max-w-3xl text-center"
         >
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-orange-600">
-            Real Outcomes · Real Businesses
-          </p>
+          {eyebrow && (
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-orange-600">
+              {eyebrow}
+            </p>
+          )}
  <h2 className="mt-3 h-display text-[36.8px] text-balance leading-[1.1] tracking-tight text-navy-950">
-            The proof is in the{' '}
-            <span className="gradient-text-orange">numbers.</span>
+            {title}
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-balance text-base leading-relaxed text-navy-600">
-            Three live stories. Three different stages of scale. Same operational spine.
-          </p>
+          {description && (
+            <p className="mx-auto mt-4 max-w-2xl text-balance text-base leading-relaxed text-navy-600">
+              {description}
+            </p>
+          )}
         </motion.div>
 
-        {/* Three cards in a row */}
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {ALL_CASES.map((c, i) => (
+        {/* Three cards to a row */}
+        <div className={`mt-12 grid gap-6 ${GRID[cards.length] ?? 'md:grid-cols-3'}`}>
+          {cards.map((c, i) => (
             <motion.div
-              key={c.id}
+              key={`${c.brand}-${i}`}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}

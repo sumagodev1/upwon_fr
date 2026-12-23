@@ -45,7 +45,7 @@ const ModuleShowcaseSection = lazy(() => import('../../components/_unused/Module
 const WhyUpWonZigzag = lazy(() => import('../../components/_unused/WhyUpWonZigzag.jsx'));
 const VideoShowcaseSection = lazy(() => import('../../components/_unused/VideoShowcaseSection.jsx'));
 const MetricsSection = lazy(() => import('../../components/_unused/MetricsSection.jsx'));
-const CaseStudyHighlight = lazy(() => import('../../components/_unused/CaseStudyHighlight.jsx'));
+const HomeOutcomesSection = lazy(() => import('./sections/HomeOutcomesSection/HomeOutcomesSection.jsx'));
 const InteractiveToolsSection = lazy(() => import('../../components/shared/InteractiveToolsSection/InteractiveToolsSection.jsx'));
 const HomeTestimonialsSection = lazy(() =>
   import('./sections/HomeTestimonialsSection/HomeTestimonialsSection.jsx'),
@@ -151,7 +151,7 @@ export default function HomePage() {
       {/* Case studies — "The proof is in the numbers." */}
       <Deferred>
         <Suspense fallback={null}>
-          <CaseStudyHighlight />
+          <HomeOutcomesSection />
         </Suspense>
       </Deferred>
 
